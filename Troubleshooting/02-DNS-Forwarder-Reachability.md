@@ -65,11 +65,11 @@ The unreachable IPv6 forwarder was removed, the reachable IPv4 forwarder was ret
 
 ## Evidence
 
-- [IPv4 forwarder tests — command](../Screenshots/Desktop-Experience/Active-Directory/25a-IPv4-Forwarder-Reachability-Tests.png)
-- [IPv4 forwarder tests — results](../Screenshots/Desktop-Experience/Active-Directory/25b-IPv4-Forwarder-Reachability-Tests.png)
-- [IPv6 forwarder tests — commands](../Screenshots/Desktop-Experience/Active-Directory/25c-IPv6-Forwarder-Reachability-Failures.png)
-- [IPv6 forwarder tests — failures](../Screenshots/Desktop-Experience/Active-Directory/25d-IPv6-Forwarder-Reachability-Failures.png)
-- [Removal of unreachable forwarder](../Screenshots/Desktop-Experience/Active-Directory/26-Removing-Unreachable-DNS-Forwarder.png)
-- [Final forwarder configuration](../Screenshots/Desktop-Experience/Active-Directory/27-Final-DNS-Forwarder-Configuration.png)
-- [External hostname resolution](../Screenshots/Desktop-Experience/Active-Directory/28-Exernal-DNS-Resolution-Verification.png)
-- [Final DNS diagnostics](../Screenshots/Desktop-Experience/Active-Directory/29a-Final-DCDIAG-DNS-Results.png) and [summary](../Screenshots/Desktop-Experience/Active-Directory/29b-Final-DCDIAG-DNS-Results.png)
+- [IPv4 forwarder tests — command](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/25a-IPv4-Forwarder-Reachability-Tests.png)
+- [IPv4 forwarder tests — results](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/25b-IPv4-Forwarder-Reachability-Tests.png)
+- [IPv6 forwarder tests — commands](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/25c-IPv6-Forwarder-Reachability-Failures.png)
+- [IPv6 forwarder tests — failures](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/25d-IPv6-Forwarder-Reachability-Failures.png)
+- [Removal of unreachable forwarder](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/26-Removing-Unreachable-DNS-Forwarder.png)
+- [Final forwarder configuration](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/27-Final-DNS-Forwarder-Configuration.png)
+- [External hostname resolution](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/28-Exernal-DNS-Resolution-Verification.png)
+- [Final DNS diagnostics](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/29a-Final-DCDIAG-DNS-Results.png) and [summary](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/29b-Final-DCDIAG-DNS-Results.png)

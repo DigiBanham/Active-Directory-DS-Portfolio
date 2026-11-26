@@ -89,10 +89,10 @@ DC1 was configured to synchronize with external NIST NTP peers, and the active s
 
 ## Evidence
 
-- [Initial DCDIAG findings](../Screenshots/Desktop-Experience/Active-Directory/19-dcdiag-errors.png)
-- [Initial Windows Time status](../Screenshots/Desktop-Experience/Active-Directory/20-Initial-Windows-Time-Configuration.png)
-- [Initial peer state](../Screenshots/Desktop-Experience/Active-Directory/20-Initial-Windows-Time-Configuration2.png)
-- [External NTP connectivity test](../Screenshots/Desktop-Experience/Active-Directory/21-External-NTP-Connectivity-Test.png)
-- [Windows Time status and configuration](../Screenshots/Desktop-Experience/Active-Directory/22-Windows-Time-Synchronization-Verification.png)
-- [Configured NTP peers](../Screenshots/Desktop-Experience/Active-Directory/22-Windows-Time-Synchronization-Verification2.png)
-- [DCDIAG Windows Time check passed](../Screenshots/Desktop-Experience/Active-Directory/23-DCDIAG-W32Time-Passed.png)
+- [Initial DCDIAG findings](../Screenshots/Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/19-dcdiag-errors.png)
+- [Initial Windows Time status](../Screenshots/Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/20-Initial-Windows-Time-Configuration.png)
+- [Initial peer state](../Screenshots/Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/20-Initial-Windows-Time-Configuration2.png)
+- [External NTP connectivity test](../Screenshots/Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/21-External-NTP-Connectivity-Test.png)
+- [Windows Time status and configuration](../Screenshots/Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/22-Windows-Time-Synchronization-Verification.png)
+- [Configured NTP peers](../Screenshots/Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/22-Windows-Time-Synchronization-Verification2.png)
+- [DCDIAG Windows Time check passed](../Screenshots/Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/23-DCDIAG-W32Time-Passed.png)

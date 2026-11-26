@@ -61,8 +61,8 @@ The External adapter no longer registers its address in the internal domain zone
 
 ## Evidence
 
-- [Initial SRV and host-record query](../Screenshots/Desktop-Experience/Active-Directory/10-DNS-SRV-Record-Initial-Verification.png)
-- [Adapter address inspection](../Screenshots/Desktop-Experience/Active-Directory/11-Associating-IP-Addresses-To-NAdapter.png)
-- [DNS listening interfaces](../Screenshots/Desktop-Experience/Active-Directory/12-DNS-Listening-Interfaces.png)
-- [DNS output discrepancy](../Screenshots/Desktop-Experience/Active-Directory/13-DNS-Output-Discrepancy.png)
-- [Final IPv4 DNS client configuration](../Screenshots/Desktop-Experience/Active-Directory/24-DNS-Client-Configuration-Verification.png)
+- [Initial SRV and host-record query](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/10-DNS-SRV-Record-Initial-Verification.png)
+- [Adapter address inspection](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/11-Associating-IP-Addresses-To-NAdapter.png)
+- [DNS listening interfaces](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/12-DNS-Listening-Interfaces.png)
+- [DNS output discrepancy](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/13-DNS-Output-Discrepancy.png)
+- [Final IPv4 DNS client configuration](../Screenshots/Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/24-DNS-Client-Configuration-Verification.png)
