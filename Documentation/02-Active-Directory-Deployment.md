@@ -126,6 +126,8 @@ The verification showed the NTDS, DNS, Netlogon, and DFS Replication services ru
 
 *Figure 9. SYSVOL and NETLOGON shares on DC1.*
 
+A reusable [domain controller health report script](../PowerShell/Infrastructure-Validation/Get-DomainControllerHealthReport.ps1) combines the documented service, share, diagnostic, and Windows Time checks. Standalone execution is pending lab validation.
+
 ## Result
 
 I established the new forest and domain, successfully promoted DC1, installed DNS as part of the deployment, and verified the directory configuration and core domain controller services. This environment provides the identity foundation for the DHCP, client integration, and account-administration work documented elsewhere in the portfolio.

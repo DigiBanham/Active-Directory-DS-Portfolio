@@ -136,9 +136,7 @@ An improvement for repeatable execution would be to check whether the OU exists 
 
 ### Outcome and account verification
 
-The bulk provisioning exercise created the test-user population for subsequent identity and group administration exercises. I used the populated directory to practice managing accounts and security groups without manually provisioning each test user.
-
-The following commands can be used to verify the account population and inspect a sample of the provisioned objects:
+After the script executed, I queried Active Directory to retrieve the distinguished name of the `_USERS` OU, count the user objects within it, and inspect a sample of the provisioned accounts. I used `Select-Object -ExpandProperty` to retrieve the OU's distinguished name as a string rather than manually constructing the directory path.
 
 ```powershell
 $ouPath = Get-ADOrganizationalUnit -Filter "Name -eq '_USERS'" |
@@ -153,13 +151,19 @@ Get-ADUser -Filter * -SearchBase $ouPath |
     Select-Object -First 10 Name, SamAccountName, UserPrincipalName, Enabled
 ```
 
-The OU count includes any preexisting user accounts. A count captured before and after a run, or a script-generated success summary, would establish how many accounts were added by that run. The reported lab population exceeds 1,000 test accounts; a final count screenshot can be added to substantiate the result.
+The query returned a count of **1,000 user accounts** in `_USERS`. The displayed sample accounts had populated `Name` and `SamAccountName` attributes and were enabled. Their `UserPrincipalName` attributes were empty, consistent with the original script not explicitly assigning UPNs. Populating missing UPNs is a potential follow-up account administration exercise.
+
+![PowerShell verification of the 1,000 user accounts in the _USERS OU](../Screenshots/Desktop-Experience/Active-Directory/Bulk-User-Provisioning/02a-Confirming-User-Creation.png)
+
+*Figure 3. PowerShell output confirming 1,000 user objects in the `_USERS` OU and displaying a sample of account attributes.*
+
+This confirms the current OU population, rather than the number of accounts added by a single execution. A reusable, AI-assisted [user inventory script](../PowerShell/Identity-and-Account-Management/Get-ADUserInventory.ps1) is based on these verification commands; its standalone execution is pending lab validation. The populated directory supports subsequent account lifecycle, group membership, and password policy exercises. I also used a domain user account to validate authentication on CLIENT1, as documented in [Network Services and Client Integration](06-Network-Services-and-Client-Integration.md).
 
 ## Password policy administration
 
 Fine-Grained Password Policies were configured using Password Settings Objects (PSOs). The lab work included creating policy objects, configuring password and account lockout settings, assigning policies to appropriate users or security groups, and checking policy application.
 
-The supplied screenshot set does not contain dedicated PSO configuration captures. The work is included as a completed lab exercise, but policy-specific screenshots, sanitized PowerShell output, and additional details will be added as supporting evidence in a later update.
+The supplied screenshot set does not contain dedicated PSO configuration captures. The work is included as a completed lab exercise based on the project information provided, but policy-specific screenshots or sanitized PowerShell output should be added as supporting evidence in a later update.
 
 ## Administrative command examples
 

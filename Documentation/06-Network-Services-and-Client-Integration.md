@@ -29,9 +29,35 @@ The two interfaces have separate roles:
 
 ## Client domain integration
 
-CLIENT1 was configured to use the internal network, obtain its IPv4 settings from DC1, and use the domain controller for DNS. The Windows 11 client was joined to `juancloudsolutions.com` and domain connectivity was tested.
+### Network prerequisites
 
-The client integration work included checking the assigned network configuration, domain membership, domain authentication, DNS resolution, and network connectivity.
+CLIENT1 uses the VirtualBox Internal Network and receives its IPv4 configuration through DHCP. The client uses DC1 (`172.16.0.1`) for DNS and its default gateway. These settings allow CLIENT1 to locate the domain controller and access domain services. See [DHCP Server Configuration](04-DHCP-Server-Configuration.md) for the network configuration and connectivity validation.
+
+### Joining CLIENT1 to the domain
+
+I joined CLIENT1 to `juancloudsolutions.com` directly from the Windows graphical interface. From **Settings > System > About**, I selected **Domain or workgroup**, then **Change** on the Computer Name tab in System Properties. In the Computer Name/Domain Changes dialog, I selected **Domain** and entered the domain FQDN.
+
+![CLIENT1 configured to join the juancloudsolutions.com domain](../Screenshots/Desktop-Experience/Active-Directory/Client-Domain-Integration/03b-Joining-CLIENT1-to-Domain.png)
+
+*Figure 1. Specifying the Active Directory domain in the Computer Name/Domain Changes dialog on CLIENT1.*
+
+I completed the domain join using an authorized domain account. The client-side GUI workflow provides hands-on practice with a common desktop support task and connects the workstation to the domain's centralized identity and authentication services.
+
+### Domain sign-in verification
+
+After joining the domain, I used the **Other user** option at the Windows sign-in screen to authenticate with a domain user account. The sign-in screen identified `JUANCLOUDSOLUTI` as the domain.
+
+![CLIENT1 domain sign-in screen](../Screenshots/Desktop-Experience/Active-Directory/Client-Domain-Integration/04-Joined-CLIENT1-to-Domain-Verification.png)
+
+*Figure 2. CLIENT1 sign-in screen showing the NetBIOS domain name.*
+
+After signing in, I opened **Settings > Accounts** and confirmed that the active Windows session displayed a domain-qualified user account. This validated domain-user authentication from the client, rather than only verifying the existence of a directory object on DC1.
+
+![Windows Accounts settings showing a signed-in domain user](../Screenshots/Desktop-Experience/Active-Directory/Client-Domain-Integration/04a-Joined-CLIENT1-to-Domain-Verification.png)
+
+*Figure 3. Windows Accounts settings confirming a domain-user session on CLIENT1.*
+
+The domain account provisioning and PowerShell verification are documented in [Identity and Account Administration](05-Identity-and-Account-Administration.md).
 
 ## Validation commands
 
@@ -51,8 +77,8 @@ Resolve-DnsName "dc1.juancloudsolutions.com" -Server 172.16.0.1
 $env:LOGONSERVER
 ```
 
-These are diagnostic examples. The supplied archive does not include DHCP lease or RRAS console screenshots, so those should be added if you want this section to have the same visual evidence depth as the DNS and AD DS sections.
+These are additional diagnostic commands for inspecting the client. For DHCP lease and routing verification, see [DHCP Server Configuration](04-DHCP-Server-Configuration.md) and [Routing and Remote Access](03-Routing-and-Remote-Access.md).
 
 ## Result
 
-The lab connects a Windows 11 domain client to the Active Directory environment and provides it with DHCP-based network settings. DC1 supplies DNS and routed outbound access for the isolated internal network.
+CLIENT1 was joined to the Active Directory domain through the Windows GUI, and domain-user authentication was validated. DC1 supplies DHCP, DNS, and routed outbound access for the isolated internal network.
