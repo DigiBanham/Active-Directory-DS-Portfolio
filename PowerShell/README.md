@@ -1,45 +1,48 @@
 # PowerShell Administration and Automation
 
-This directory extends the Active Directory and Windows infrastructure homelab with reusable PowerShell tools for identity administration and infrastructure validation. The initial scripts are AI-assisted adaptations of commands used in the lab documentation. They are read-only and are ready for review and standalone testing; the individual commands and the packaged scripts are distinct validation milestones.
+This directory contains PowerShell resources for the Active Directory and Windows infrastructure homelab. The current priority is hands-on ADUC administration, Group Policy, file permissions, endpoint troubleshooting, and ticketing practice. PowerShell remains a tool for routine administration and verification; advanced automation is deferred until there are practical administrative tasks to automate.
 
-## Available scripts
+## Available script
 
 | Script | Purpose | Status |
 |---|---|---|
-| [Get-ADUserInventory.ps1](Identity-and-Account-Management/Get-ADUserInventory.ps1) | Discover an OU, count its user objects and inspect a sample of account attributes, including UPN and enabled status. | Commands verified; standalone test pending |
-| [Get-DomainControllerHealthReport.ps1](Infrastructure-Validation/Get-DomainControllerHealthReport.ps1) | Display core AD DS services, shares, domain controller diagnostics and Windows Time status. | Based on documented checks; standalone test pending |
+| [Get-DomainControllerHealthReport.ps1](Infrastructure-Validation/Get-DomainControllerHealthReport.ps1) | Consolidate core AD DS service, share, domain controller diagnostic, and Windows Time checks for troubleshooting. | AI-assisted adaptation of documented checks; standalone lab validation pending |
 
 ## Usage
 
-Run the following examples from the repository root in Windows PowerShell on DC1. Copy the reviewed script to the lab if the repository is on a different computer. The Active Directory module and appropriate read permissions are required for the inventory script; run the health report on the domain controller in an elevated session.
+Run from the repository root in an elevated Windows PowerShell session on DC1. Copy the reviewed script to the lab if the repository is on a different computer.
 
 ```powershell
-.\PowerShell\Identity-and-Account-Management\Get-ADUserInventory.ps1
 .\PowerShell\Infrastructure-Validation\Get-DomainControllerHealthReport.ps1
 ```
 
-The inventory script defaults to `_USERS` and a 10-account sample. It stops if there is no matching OU or if the name matches more than one OU. The health report displays diagnostic output for manual interpretation; it does not automatically certify that the domain controller is healthy.
+The health report displays read-only diagnostic output for manual interpretation; it does not automatically certify that the domain controller is healthy. The individual user inventory and verification commands remain in the [identity administration documentation](../Documentation/05-Identity-and-Account-Administration.md#outcome-and-account-verification), rather than in a separate basic inventory script.
 
 ## Completed PowerShell lab exercises
 
-- [Bulk account provisioning and account verification](../Documentation/05-Identity-and-Account-Administration.md#bulk-account-provisioning-using-powershell): I used Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS/tree/master) script and verified 1,000 user objects. The original script is linked rather than redistributed; it contains a shared lab password.
+- [Bulk account provisioning and account verification](../Documentation/05-Identity-and-Account-Administration.md#bulk-account-provisioning-using-powershell): I used Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS/tree/master) script and verified 1,000 user objects. The original [1_CREATE_USERS.ps1](https://github.com/joshmadakor1/AD_PS/blob/master/1_CREATE_USERS.ps1) is linked rather than redistributed; it contains a shared lab password and the source repository has no explicit license.
 - [AD DS deployment and verification](../Documentation/02-Active-Directory-Deployment.md): forest, domain, DNS and domain controller checks. The wizard-generated deployment script was reviewed, not executed.
 - [DNS troubleshooting](../Troubleshooting/01-Multihomed-DNS-Registration.md) and [forwarder troubleshooting](../Troubleshooting/02-DNS-Forwarder-Reachability.md).
 - [Domain controller health and time synchronization](../Troubleshooting/03-Domain-Controller-Health-and-Time.md).
 - [RRAS configuration](../Documentation/03-Routing-and-Remote-Access.md) and [DHCP configuration](../Documentation/04-DHCP-Server-Configuration.md): service, network and scope verification commands.
 
-## Planned scripting exercises
+## Deferred automation plans
 
-| Planned script | Learning objective |
+These exercises are reserved for a later phase, after further hands-on administration and ticketing practice. The goal is to automate meaningful, recurring administrative tasks rather than package simple one-off queries into scripts.
+
+| Planned script or exercise | Practical objective |
 |---|---|
-| `Set-BulkUserUPN.ps1` | Identify users with missing UPNs, preview changes with `-WhatIf`, test one account and verify results before bulk modification. |
-| `New-BulkADUsers.ps1` | Build an original provisioning workflow with secure password input, input validation, explicit account attributes and error handling. |
-| `Test-DNSConfiguration.ps1` | Consolidate DNS registration, listening interface, forwarding and resolution checks. |
-| `Test-DHCPConfiguration.ps1` | Inspect DHCP service status, scope options, interface bindings and leases. |
-| `Join-Domain.ps1` | Practice PowerShell-based workstation domain integration and verification. |
+| `Set-BulkUserUPN.ps1` | Remediate missing UPNs in a scoped OU, preview changes with `-WhatIf`, test one account, and verify bulk results. |
+| `Get-ADUserInventoryReport.ps1` | Build an actionable identity audit with account status, missing attributes, potential inactivity, password-expiration settings, and CSV reporting. |
+| `New-BulkADUsers.ps1` | Develop an original CSV-based onboarding workflow with secure password input, explicit account attributes, duplicate detection, and execution reporting. |
+| `Get-DomainControllerHealthReport.ps1` improvements | Validate the existing script and add structured or timestamped reporting and meaningful diagnostic warnings. |
+| `Get-InactiveADUsers.ps1` | Identify potentially inactive accounts for administrative review, not automatic disabling. |
+| `Test-DNSConfiguration.ps1` | Consolidate DNS registration, listening interface, forwarding, and resolution checks. |
+| `Test-DHCPConfiguration.ps1` | Inspect DHCP service status, scope options, interface bindings, and leases. |
+| `Join-Domain.ps1` | Develop a workstation provisioning workflow that includes prerequisites, OU placement, domain integration, and verification. |
 | Server Core deployment scripts | Automate server configuration and AD DS deployment in the separate Server Core learning track. |
 
-These are planned exercises, not completed or published scripts.
+No new scripts for these deferred exercises are included. The existing health report is available for later validation and refinement.
 
 ## Design considerations
 

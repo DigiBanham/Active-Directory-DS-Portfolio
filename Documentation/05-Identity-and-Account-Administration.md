@@ -151,13 +151,13 @@ Get-ADUser -Filter * -SearchBase $ouPath |
     Select-Object -First 10 Name, SamAccountName, UserPrincipalName, Enabled
 ```
 
-The query returned a count of **1,000 user accounts** in `_USERS`. The displayed sample accounts had populated `Name` and `SamAccountName` attributes and were enabled. Their `UserPrincipalName` attributes were empty, consistent with the original script not explicitly assigning UPNs. Populating missing UPNs is a potential follow-up account administration exercise.
+The query returned a count of **1,000 user accounts** in `_USERS`. The displayed sample accounts had populated `Name` and `SamAccountName` attributes and were enabled. Their `UserPrincipalName` attributes were empty, consistent with the original script not explicitly assigning UPNs. Bulk remediation of missing UPNs is deferred to the [future PowerShell automation exercises](../PowerShell/README.md#deferred-automation-plans).
 
 ![PowerShell verification of the 1,000 user accounts in the _USERS OU](../Screenshots/Desktop-Experience/Active-Directory/Bulk-User-Provisioning/02a-Confirming-User-Creation.png)
 
 *Figure 3. PowerShell output confirming 1,000 user objects in the `_USERS` OU and displaying a sample of account attributes.*
 
-This confirms the current OU population, rather than the number of accounts added by a single execution. A reusable, AI-assisted [user inventory script](../PowerShell/Identity-and-Account-Management/Get-ADUserInventory.ps1) is based on these verification commands; its standalone execution is pending lab validation. The populated directory supports subsequent account lifecycle, group membership, and password policy exercises. I also used a domain user account to validate authentication on CLIENT1, as documented in [Network Services and Client Integration](06-Network-Services-and-Client-Integration.md).
+This confirms the current OU population, rather than the number of accounts added by a single execution. The populated directory supports subsequent account lifecycle, group membership, and password policy exercises. I also used a domain user account to validate authentication on CLIENT1, as documented in [Network Services and Client Integration](06-Network-Services-and-Client-Integration.md).
 
 ## Password policy administration
 
