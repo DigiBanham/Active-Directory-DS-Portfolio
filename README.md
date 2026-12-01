@@ -31,6 +31,7 @@ A hands-on Windows infrastructure project built in Oracle VirtualBox to practice
 4. 📡 [DHCP Server configuration](Documentation/04-DHCP-Server-Configuration.md)
 5. 👥 [Identity and account administration](Documentation/05-Identity-and-Account-Administration.md)
 6. 💻 [Network services and client integration](Documentation/06-Network-Services-and-Client-Integration.md)
+7. 🔐 [ADUC Administration and Resource Permissions](Documentation/07-ADUC-Administration-and-Resource-Permissions.md)
 
 ### ⚙️ PowerShell administration and automation
 

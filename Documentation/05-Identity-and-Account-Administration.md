@@ -29,6 +29,11 @@ The lab exercises included:
 - Practicing account lifecycle tasks, including disabling and deleting test accounts.
 - Verifying group membership and account placement in the directory.
 
+For additional hands-on administration exercises covering
+departmental organization, account restrictions, security
+group nesting, and group-based NTFS permissions, see
+[ADUC Administration and Resource Permissions](07-ADUC-Administration-and-Resource-Permissions.md).
+
 ## Bulk account provisioning using PowerShell
 
 ### Purpose and approach
