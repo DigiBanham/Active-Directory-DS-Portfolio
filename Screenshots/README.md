@@ -1,6 +1,6 @@
 # Screenshot index
 
-All **52 source screenshots** from the supplied project archive are retained in this public portfolio. Image files were copied without modification. The implementation and troubleshooting documents embed selected items; this index provides access to every original image.
+All **129 source screenshots** in the supplied repository are indexed below. Image files are retained without modification. The implementation and troubleshooting documents embed selected items; this index provides access to every original image.
 
 ## Environment setup
 
@@ -62,6 +62,98 @@ All **52 source screenshots** from the supplied project archive are retained in 
 - [29b Final DCDIAG DNS Results](Desktop-Experience/Active-Directory/DNS-Configuration-and-Troubleshooting/29b-Final-DCDIAG-DNS-Results.png)
 - [30a Important Services for ADDS](Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/30a-Important-Services-for-ADDS.png)
 - [30b Important Shares for ADDS](Desktop-Experience/Active-Directory/Domain-Controller-Health-and-Time/30b-Important-Shares-for-ADDS.png)
+
+## Bulk user provisioning
+
+- [01 Opening ADDSCreateUsers PS1 Script](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/01-Opening-ADDSCreateUsers-PS1-Script.png)
+- [02 Executing CreateUsers Script](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/02-Executing-CreateUsers-Script.png)
+- [02a Confirming User Creation](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/02a-Confirming-User-Creation.png)
+
+## Client domain integration
+
+- [03b Joining CLIENT1 to Domain](Desktop-Experience/Active-Directory/Client-Domain-Integration/03b-Joining-CLIENT1-to-Domain.png)
+- [04 Joined CLIENT1 to Domain Verification](Desktop-Experience/Active-Directory/Client-Domain-Integration/04-Joined-CLIENT1-to-Domain-Verification.png)
+- [04a Joined CLIENT1 to Domain Verification](Desktop-Experience/Active-Directory/Client-Domain-Integration/04a-Joined-CLIENT1-to-Domain-Verification.png)
+
+## User and group management, account security, and authentication
+
+- [01 Creating HR OU](Desktop-Experience/User-and-Group-Management/01-Creating-HR-OU.png)
+- [02 Adding User to HR OU](Desktop-Experience/User-and-Group-Management/02-Adding-User-to-HR-OU.png)
+- [02b Adding User to HR OU](Desktop-Experience/User-and-Group-Management/02b-Adding-User-to-HR-OU.png)
+- [03 New User Password Options](Desktop-Experience/User-and-Group-Management/03-New-User-Password-Options.png)
+- [04 New User Confirmation](Desktop-Experience/User-and-Group-Management/04-New-User-Confirmation.png)
+- [05 Review of User Quick Options](Desktop-Experience/User-and-Group-Management/05-Review-of-User-Quick-Options.png)
+- [05b ADUC User Properties](Desktop-Experience/User-and-Group-Management/05b-ADUC-User-Properties.png)
+- [06 Denied Logon Hours](Desktop-Experience/User-and-Group-Management/06-Denied-Logon-Hours.png)
+- [06a User Logon Hours](Desktop-Experience/User-and-Group-Management/06a-User-Logon-Hours.png)
+- [07 Logon to Specific Machines](Desktop-Experience/User-and-Group-Management/07-Logon-to-Specific-Machines.png)
+- [08 Adding User to Backup Operators](Desktop-Experience/User-and-Group-Management/08-Adding-User-to-Backup-Operators.png)
+- [09a Moving Users](Desktop-Experience/User-and-Group-Management/09a-Moving-Users.png)
+- [09b Moving Users](Desktop-Experience/User-and-Group-Management/09b-Moving-Users.png)
+- [10 Creating Group](Desktop-Experience/User-and-Group-Management/10-Creating-Group.png)
+- [11a Adding Users to New Group](Desktop-Experience/User-and-Group-Management/11a-Adding-Users-to-New-Group.png)
+- [11b Adding Users to New Group](Desktop-Experience/User-and-Group-Management/11b-Adding-Users-to-New-Group.png)
+- [12 Adding Global Group to Local Group](Desktop-Experience/User-and-Group-Management/12-Adding-Global-Group-to-Local-Group.png)
+- [13 Adding Group to File Permissions](Desktop-Experience/User-and-Group-Management/13-Adding-Group-to-File-Permissions.png)
+- [14 Modifying Group File Permissions](Desktop-Experience/User-and-Group-Management/14-Modifying-Group-File-Permissions.png)
+- [15 Attribute Editor](Desktop-Experience/User-and-Group-Management/15-Attribute-Editor.png)
+- [16a Configuring Lockout Policy](Desktop-Experience/User-and-Group-Management/16a-Configuring-Lockout-Policy.png)
+- [16b Configuring Lockout Policy](Desktop-Experience/User-and-Group-Management/16b-Configuring-Lockout-Policy.png)
+- [16c New Lockout Policy](Desktop-Experience/User-and-Group-Management/16c-New-Lockout-Policy.png)
+- [17 Testing Account Lockout on CLIENT1](Desktop-Experience/User-and-Group-Management/17-Testing-Account-Lockout-on-CLIENT1.png)
+- [18a Unlocking User Account After Lockout](Desktop-Experience/User-and-Group-Management/18a-Unlocking-User-Account-After-Lockout.png)
+- [18b Unlocking User Account After Lockout](Desktop-Experience/User-and-Group-Management/18b-Unlocking-User-Account-After-Lockout.png)
+- [19a Account Termination](Desktop-Experience/User-and-Group-Management/19a-Account-Termination.png)
+- [19b Account Termination Confirmation](Desktop-Experience/User-and-Group-Management/19b-Account-Termination-Confirmation.png)
+- [20a Applying Logon Hours](Desktop-Experience/User-and-Group-Management/20a-Applying-Logon-Hours.png)
+- [20b Confirming Logon Hours Restriction ](Desktop-Experience/User-and-Group-Management/20b-Confirming-Logon-Hours-Restriction-.png)
+- [21a ADUC Fiding User](Desktop-Experience/User-and-Group-Management/21a-ADUC-Fiding-User.png)
+- [21b ADUC Fiding User](Desktop-Experience/User-and-Group-Management/21b-ADUC-Fiding-User.png)
+- [22b Login Issues Troubleshooting](Desktop-Experience/User-and-Group-Management/22b-Login-Issues-Troubleshooting.png)
+- [23a Resetting User Password](Desktop-Experience/User-and-Group-Management/23a-Resetting-User-Password.png)
+- [23b Password Reset Confirmation](Desktop-Experience/User-and-Group-Management/23b-Password-Reset-Confirmation.png)
+- [23c Password Reset Confirmation](Desktop-Experience/User-and-Group-Management/23c-Password-Reset-Confirmation.png)
+- [24 Powershell User Account Information](Desktop-Experience/User-and-Group-Management/24-Powershell-User-Account-Information.png)
+
+## DHCP server configuration
+
+- [01 DHCP Install](Network-Services/DHCP/01-DHCP-Install.png)
+- [01a Openning DHCP](Network-Services/DHCP/01a-Openning-DHCP.png)
+- [02 DHCP Post Install](Network-Services/DHCP/02-DHCP-Post-Install.png)
+- [03a New DHCP Scope](Network-Services/DHCP/03a-New-DHCP-Scope.png)
+- [03b DHCP Scope Name](Network-Services/DHCP/03b-DHCP-Scope-Name.png)
+- [03b DHCP Scope Rage](Network-Services/DHCP/03b-DHCP-Scope-Rage.png)
+- [03c DHCP Configuring Gateway For Internal Clients](Network-Services/DHCP/03c-DHCP-Configuring-Gateway-For-Internal-Clients.png)
+- [03d DHCP Parent Domain and DNS IP](Network-Services/DHCP/03d-DHCP-Parent-Domain-and-DNS-IP.png)
+- [03e DHCP Activate Scope](Network-Services/DHCP/03e-DHCP-Activate-Scope.png)
+- [04 Authorize Server For DHCP](Network-Services/DHCP/04-Authorize-Server-For-DHCP.png)
+- [04a DC1 DHCP Authorization Verification](Network-Services/DHCP/04a-DC1-DHCP-Authorization-Verification.png)
+- [05 IPv4 Green Icon Status](Network-Services/DHCP/05-IPv4-Green-Icon-Status.png)
+- [06 DHCP NetAdapter Binding](Network-Services/DHCP/06-DHCP-NetAdapter-Binding.png)
+- [07 DHCP Scope Configuration Verification](Network-Services/DHCP/07-DHCP-Scope-Configuration-Verification.png)
+- [08 DHCP Scope Options Verification](Network-Services/DHCP/08-DHCP-Scope-Options-Verification.png)
+- [09 CLIENT1 Ipconfig Release Renew](Network-Services/DHCP/09-CLIENT1-Ipconfig-Release-Renew.png)
+- [10 CLIENT1 DHCP Verification With Ipconfig](Network-Services/DHCP/10-CLIENT1-DHCP-Verification-With-Ipconfig.png)
+- [11 CLIENT1 DHPC Lease](Network-Services/DHCP/11-CLIENT1-DHPC-Lease.png)
+- [12 CLIENT1 Gateway and Domain DNS Tests](Network-Services/DHCP/12-CLIENT1-Gateway-and-Domain-DNS-Tests.png)
+- [13 CLIENT1 External DNS and HTTPS Tests](Network-Services/DHCP/13-CLIENT1-External-DNS-and-HTTPS-Tests.png)
+
+## Routing and Remote Access (RRAS/NAT)
+
+- [01a RRAS Role Installation](Network-Services/RRAS/01a-RRAS-Role-Installation.png)
+- [01b RRAS Role Installation](Network-Services/RRAS/01b-RRAS-Role-Installation.png)
+- [01c RRAS Role Installation](Network-Services/RRAS/01c-RRAS-Role-Installation.png)
+- [01d RRAS Role Installation](Network-Services/RRAS/01d-RRAS-Role-Installation.png)
+- [02 Opening RRAS](Network-Services/RRAS/02-Opening-RRAS.png)
+- [03 Selecting NAT Service](Network-Services/RRAS/03-Selecting-NAT-Service.png)
+- [04 External Adapter NAT](Network-Services/RRAS/04-External-Adapter-NAT.png)
+- [05a RRAS and NAdapter Status](Network-Services/RRAS/05a-RRAS-and-NAdapter-Status.png)
+- [05b RRAS and NAdapter Status](Network-Services/RRAS/05b-RRAS-and-NAdapter-Status.png)
+- [05c RRAS and NAdapter Status](Network-Services/RRAS/05c-RRAS-and-NAdapter-Status.png)
+- [06 Internal NAT Configuration](Network-Services/RRAS/06-Internal-NAT-Configuration.png)
+- [07 External NAT Configuration](Network-Services/RRAS/07-External-NAT-Configuration.png)
+- [08 CLIENT1 Gateway and Domain DNS Tests](Network-Services/RRAS/08-CLIENT1-Gateway-and-Domain-DNS-Tests.png)
+- [09 CLIENT1 External DNS and HTTPS Tests](Network-Services/RRAS/09-CLIENT1-External-DNS-and-HTTPS-Tests.png)
 
 ## Source image note
 

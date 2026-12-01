@@ -60,6 +60,8 @@ I reviewed the account expiration settings available in ADUC.
 
 Expiration dates are particularly useful for temporary employees, contractors, and other time-limited accounts. Once an account expires, domain authentication is restricted without deleting the directory object.
 
+For follow-up exercises verifying account lockouts, logon-hour restrictions, account disabling, and password recovery from CLIENT1, see [Account Security and Authentication Troubleshooting](08-Account-Security-and-Authentication-Troubleshooting.md).
+
 ## 3. Built-in Security Groups and Privileged Access
 
 To examine built-in administrative roles, I added the test user to the `Backup Operators` security group.

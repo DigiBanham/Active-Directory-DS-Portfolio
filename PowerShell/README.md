@@ -2,11 +2,12 @@
 
 This directory contains PowerShell resources for the Active Directory and Windows infrastructure homelab. The current priority is hands-on ADUC administration, Group Policy, file permissions, endpoint troubleshooting, and ticketing practice. PowerShell remains a tool for routine administration and verification; advanced automation is deferred until there are practical administrative tasks to automate.
 
-## Available script
+## Available scripts
 
 | Script | Purpose | Status |
 |---|---|---|
 | [Get-DomainControllerHealthReport.ps1](Infrastructure-Validation/Get-DomainControllerHealthReport.ps1) | Consolidate core AD DS service, share, domain controller diagnostic, and Windows Time checks for troubleshooting. | AI-assisted adaptation of documented checks; standalone lab validation pending |
+| [Get-ADUserInventory.ps1](Identity-and-Account-Management/Get-ADUserInventory.ps1) | Count users in a named OU and display a sample of account attributes. | Read-only adaptation of documented commands; standalone lab validation pending |
 
 ## Usage
 
@@ -16,7 +17,7 @@ Run from the repository root in an elevated Windows PowerShell session on DC1. C
 .\PowerShell\Infrastructure-Validation\Get-DomainControllerHealthReport.ps1
 ```
 
-The health report displays read-only diagnostic output for manual interpretation; it does not automatically certify that the domain controller is healthy. The individual user inventory and verification commands remain in the [identity administration documentation](../Documentation/05-Identity-and-Account-Administration.md#outcome-and-account-verification), rather than in a separate basic inventory script.
+The health report displays read-only diagnostic output for manual interpretation; it does not automatically certify that the domain controller is healthy. The manual user inventory and verification commands remain in the [identity administration documentation](../Documentation/05-Identity-and-Account-Administration.md#outcome-and-account-verification); the existing inventory script is a read-only adaptation awaiting standalone validation.
 
 ## Completed PowerShell lab exercises
 
@@ -25,6 +26,7 @@ The health report displays read-only diagnostic output for manual interpretation
 - [DNS troubleshooting](../Troubleshooting/01-Multihomed-DNS-Registration.md) and [forwarder troubleshooting](../Troubleshooting/02-DNS-Forwarder-Reachability.md).
 - [Domain controller health and time synchronization](../Troubleshooting/03-Domain-Controller-Health-and-Time.md).
 - [RRAS configuration](../Documentation/03-Routing-and-Remote-Access.md) and [DHCP configuration](../Documentation/04-DHCP-Server-Configuration.md): service, network and scope verification commands.
+- [Domain account diagnostics](../Documentation/08-Account-Security-and-Authentication-Troubleshooting.md#command-line-diagnostics): retrieved account and password information using `net user aburtt /domain` from PowerShell.
 
 ## Deferred automation plans
 
@@ -42,7 +44,7 @@ These exercises are reserved for a later phase, after further hands-on administr
 | `Join-Domain.ps1` | Develop a workstation provisioning workflow that includes prerequisites, OU placement, domain integration, and verification. |
 | Server Core deployment scripts | Automate server configuration and AD DS deployment in the separate Server Core learning track. |
 
-No new scripts for these deferred exercises are included. The existing health report is available for later validation and refinement.
+No new scripts for these deferred exercises are included. The existing health report and user inventory script are available for later validation and refinement.
 
 ## Design considerations
 

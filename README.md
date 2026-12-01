@@ -19,7 +19,9 @@ A hands-on Windows infrastructure project built in Oracle VirtualBox to practice
 | Domain controller | 1 (`DC1`) |
 | Domain-joined Windows client | 1 (`CLIENT1`) |
 | DHCP scope | 1 internal IPv4 scope |
-| User accounts verified in `_USERS` | 1,000 |
+| User accounts verified in `_USERS` at provisioning validation | 1,000 |
+| Documented implementation modules | 8 |
+| Troubleshooting case study files | 4 |
 
 ## Explore the project
 
@@ -32,6 +34,7 @@ A hands-on Windows infrastructure project built in Oracle VirtualBox to practice
 5. 👥 [Identity and account administration](Documentation/05-Identity-and-Account-Administration.md)
 6. 💻 [Network services and client integration](Documentation/06-Network-Services-and-Client-Integration.md)
 7. 🔐 [ADUC Administration and Resource Permissions](Documentation/07-ADUC-Administration-and-Resource-Permissions.md)
+8. 🛡️ [Account Security and Authentication Troubleshooting](Documentation/08-Account-Security-and-Authentication-Troubleshooting.md)
 
 ### ⚙️ PowerShell administration and automation
 
@@ -43,6 +46,7 @@ A hands-on Windows infrastructure project built in Oracle VirtualBox to practice
 - 🔎 [DNS registration on a multihomed domain controller](Troubleshooting/01-Multihomed-DNS-Registration.md)
 - 🌐 [DNS forwarder reachability and cleanup](Troubleshooting/02-DNS-Forwarder-Reachability.md)
 - ⏱️ [Domain controller health and Windows Time](Troubleshooting/03-Domain-Controller-Health-and-Time.md)
+- 🔐 [Account security and authentication support cases](Troubleshooting/04-Account-Security-and-Authentication.md) — simulated incidents and a GPMC rendering issue.
 
 ### 📂 Evidence and references
 
@@ -85,6 +89,8 @@ The internal network uses `172.16.0.0/24`. DC1's internal interface is staticall
 - Created and managed organizational units, users, and security groups; performed account lifecycle operations.
 - Used an attributed third-party PowerShell script for bulk account provisioning and verified 1,000 user objects in the `_USERS` OU.
 - Configured and applied Active Directory password policies, including Fine-Grained Password Policies.
+- Configured the domain account lockout policy and verified lockout, account disabling, and logon-hour restrictions from CLIENT1.
+- Practiced help desk account recovery, password resets with a forced password-change prompt, and domain account diagnostics using ADUC and `net user`.
 - Configured DC1 to synchronize with external NIST NTP peers and verified Windows Time health.
 
 ## Troubleshooting highlights
@@ -95,12 +101,14 @@ The internal network uses `172.16.0.0/24`. DC1's internal interface is staticall
 | DNS forwarder reachability | Tested both forwarders over UDP and TCP; removed an unreachable IPv6 forwarder and retained the working IPv4 forwarder. |
 | Domain controller time | Identified that DC1 was using its local clock, configured external NTP peers on the forest-root PDC Emulator, and verified successful synchronization. |
 | Domain controller health | Used `dcdiag`, service checks, and share verification to assess AD DS, DNS, SYSVOL, and Netlogon availability. |
+| Simulated authentication incidents | Verified account lockout and recovery, disabled-account and logon-hour denials, and the forced password-change prompt. |
+| GPMC report rendering (lab issue) | Restored report visibility using a lab-specific Trusted Sites workaround; security-zone changes require review. |
 
 ## Tools and technologies
 
 **🪟 Windows infrastructure:** Windows Server 2025, Windows 11 Enterprise, AD DS, DNS Server, DHCP Server, RRAS/NAT, Windows Time.
 
-**⚙️ Administration and troubleshooting:** PowerShell, Active Directory Users and Computers, Server Manager, `dcdiag`, `Resolve-DnsName`, `nslookup`, and `w32tm`.
+**⚙️ Administration and troubleshooting:** PowerShell, Active Directory Users and Computers, Group Policy Management Console, Server Manager, `net user`, `dcdiag`, `Resolve-DnsName`, `nslookup`, and `w32tm`.
 
 **💻 Virtualization and documentation:** Oracle VirtualBox, Git, GitHub, Markdown.
 
@@ -117,11 +125,12 @@ The internal network uses `172.16.0.0/24`. DC1's internal interface is staticall
 
 The next phase focuses on practical Windows administration and help desk workflows, building on the deployed domain and its existing users and client.
 
-**Current learning priorities (planned):**
+**Currently testing:**
 
-- **ADUC and identity administration:** user lifecycle operations, password resets and account unlocks, account restrictions, group scopes and membership, OU organization, delegated permissions, and computer account management.
+- **ADUC and identity administration:** build on completed account management exercises with account expiration testing, delegated permissions, and computer account management.
+- **Authentication diagnostics:** investigate account lockouts and password resets using Security events, practice native AD PowerShell diagnostics, and verify resultant fine-grained password policies. Explore Microsoft Account Lockout and Management Tools after native diagnostics (optional).
 - **Group Policy:** create and link GPOs, validate policy application, and troubleshoot inheritance and scope.
-- **File services and permissions:** configure shared folders, NTFS permissions, group-based access, and effective access checks.
+- **File services and permissions:** complete the intended AGDLP resource permission assignment, configure shared folders, and verify effective access with authorized and unauthorized accounts.
 - **Ticketing and endpoint support:** practice ticket intake, prioritization, troubleshooting, escalation, resolution, and verification using simulated incidents involving CLIENT1 and the existing domain.
 
 **Later extensions:** more advanced [PowerShell automation](PowerShell/README.md#deferred-automation-plans), a separate Server Core AD DS deployment, additional domain controllers, and hybrid identity exploration with Microsoft Entra ID.

@@ -17,6 +17,10 @@ The following official Microsoft resources informed the configuration and troubl
 - [DNS troubleshooting guidance](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance)
 - [Troubleshooting DNS servers](https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-server)
 
+## Account security and authentication
+
+See the [account security lab references](../Documentation/08-Account-Security-and-Authentication-Troubleshooting.md#references) for Microsoft documentation on lockout policies, fine-grained password policies, directory attributes, and `net user`, as well as the exercise references.
+
 ## PowerShell references
 
 - [Install-ADDSForest](https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsforest?view=windowsserver2025-ps)

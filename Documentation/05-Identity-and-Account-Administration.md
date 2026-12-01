@@ -170,6 +170,8 @@ Fine-Grained Password Policies were configured using Password Settings Objects (
 
 The supplied screenshot set does not contain dedicated PSO configuration captures. The work is included as a completed lab exercise based on the project information provided, but policy-specific screenshots or sanitized PowerShell output should be added as supporting evidence in a later update.
 
+For domain account lockout configuration, client-side validation, and account recovery, see [Account Security and Authentication Troubleshooting](08-Account-Security-and-Authentication-Troubleshooting.md).
+
 ## Administrative command examples
 
 ```powershell
