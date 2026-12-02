@@ -123,6 +123,8 @@ This workaround changes security-zone settings rather than Group Policy content.
 - [ADUC Administration and Resource Permissions](07-ADUC-Administration-and-Resource-Permissions.md#2-user-account-management-and-restrictions) — earlier account restriction exercises.
 - [Authentication troubleshooting case summary](../Troubleshooting/04-Account-Security-and-Authentication.md) — simulated support incidents and the GPMC rendering issue.
 
+- [Delegated Administration and RSAT](09-Delegated-Administration-and-RSAT.md) — least-privilege password recovery and validation of administrative access restrictions.
+
 ## References
 
 - Microsoft Learn — [Account Lockout Policy](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/account-lockout-policy)

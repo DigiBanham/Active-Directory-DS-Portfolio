@@ -15,6 +15,8 @@ The following cases distinguish intentionally simulated support incidents from a
 
 For the diagnostic checks used to distinguish account status, expiration, password status, logon schedules, and workstation restrictions, see [Help Desk Authentication Troubleshooting](../Documentation/08-Account-Security-and-Authentication-Troubleshooting.md#help-desk-authentication-troubleshooting) and [Command-Line Diagnostics](../Documentation/08-Account-Security-and-Authentication-Troubleshooting.md#command-line-diagnostics).
 
+For authorization-related access denials, see [Delegated Administration and RSAT](../Documentation/09-Delegated-Administration-and-RSAT.md#4-delegated-permission-verification). Those denials were expected security outcomes during permission testing, not unresolved support incidents.
+
 ## Lab issue: GPMC report rendering
 
 The Default Domain Policy Settings report displayed an `about:security_mmc.exe` error. Report visibility was restored using a lab-specific Trusted Sites workaround. The original error was not captured; the subsequent report is visible in the [policy report screenshot](../Screenshots/Desktop-Experience/User-and-Group-Management/16a-Configuring-Lockout-Policy.png).

@@ -21,6 +21,10 @@ The following official Microsoft resources informed the configuration and troubl
 
 See the [account security lab references](../Documentation/08-Account-Security-and-Authentication-Troubleshooting.md#references) for Microsoft documentation on lockout policies, fine-grained password policies, directory attributes, and `net user`, as well as the exercise references.
 
+## Delegated administration and RSAT
+
+See the [delegated administration lab references](../Documentation/09-Delegated-Administration-and-RSAT.md#references) for Microsoft documentation on the Delegation of Control Wizard, OU-based administration, RSAT, and interactive logon rights.
+
 ## PowerShell references
 
 - [Install-ADDSForest](https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsforest?view=windowsserver2025-ps)
