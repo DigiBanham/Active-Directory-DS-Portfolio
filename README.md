@@ -20,7 +20,7 @@ A hands-on Windows infrastructure project built in Oracle VirtualBox to practice
 | Domain-joined Windows client | 1 (`CLIENT1`) |
 | DHCP scope | 1 internal IPv4 scope |
 | User accounts verified in `_USERS` at provisioning validation | 1,000 |
-| Documented implementation modules | 8 |
+| Documented implementation modules | 9 |
 | Troubleshooting case study files | 4 |
 
 ## Explore the project
@@ -35,6 +35,7 @@ A hands-on Windows infrastructure project built in Oracle VirtualBox to practice
 6. 💻 [Network services and client integration](Documentation/06-Network-Services-and-Client-Integration.md)
 7. 🔐 [ADUC Administration and Resource Permissions](Documentation/07-ADUC-Administration-and-Resource-Permissions.md)
 8. 🛡️ [Account Security and Authentication Troubleshooting](Documentation/08-Account-Security-and-Authentication-Troubleshooting.md)
+9. 🔑 [Delegated Administration and RSAT](Documentation/09-Delegated-Administration-and-RSAT.md)
 
 ### ⚙️ PowerShell administration and automation
 
@@ -57,7 +58,7 @@ A hands-on Windows infrastructure project built in Oracle VirtualBox to practice
 
 The lab simulates a small Windows domain environment with a Windows Server 2025 domain controller and a Windows 11 Enterprise client. DC1 provides Active Directory Domain Services (AD DS), DNS, DHCP, routing/NAT, and domain time services for the isolated internal network.
 
-The project covers both implementation and operational troubleshooting. Work includes deploying a new forest, configuring DNS on a multihomed domain controller, provisioning directory accounts, applying password policies, integrating a Windows client, and validating core services.
+The project covers both implementation and operational troubleshooting. Work includes deploying a new forest, configuring DNS on a multihomed domain controller, provisioning directory accounts, applying password policies, integrating a Windows client, validating core services, and practicing delegated administration and help desk authentication support.
 
 ## Network architecture
 
@@ -91,6 +92,9 @@ The internal network uses `172.16.0.0/24`. DC1's internal interface is staticall
 - Configured and applied Active Directory password policies, including Fine-Grained Password Policies.
 - Configured the domain account lockout policy and verified lockout, account disabling, and logon-hour restrictions from CLIENT1.
 - Practiced help desk account recovery, password resets with a forced password-change prompt, and domain account diagnostics using ADUC and `net user`.
+- Delegated HR password reset permissions to a dedicated Help Desk security group and used RSAT on CLIENT1 for remote directory administration.
+- Verified OU-scoped and task-specific authorization through an allowed HR password reset, a denied IT password reset, and denied HR account disabling.
+- Verified that the Help Desk account was denied interactive sign-in to DC1 while retaining delegated remote administration capabilities.
 - Configured DC1 to synchronize with external NIST NTP peers and verified Windows Time health.
 
 ## Troubleshooting highlights
@@ -108,7 +112,7 @@ The internal network uses `172.16.0.0/24`. DC1's internal interface is staticall
 
 **🪟 Windows infrastructure:** Windows Server 2025, Windows 11 Enterprise, AD DS, DNS Server, DHCP Server, RRAS/NAT, Windows Time.
 
-**⚙️ Administration and troubleshooting:** PowerShell, Active Directory Users and Computers, Group Policy Management Console, Server Manager, `net user`, `dcdiag`, `Resolve-DnsName`, `nslookup`, and `w32tm`.
+**⚙️ Administration and troubleshooting:** PowerShell, Active Directory Users and Computers, Group Policy Management Console, Server Manager, Remote Server Administration Tools (RSAT), `net user`, `dcdiag`, `Resolve-DnsName`, `nslookup`, and `w32tm`.
 
 **💻 Virtualization and documentation:** Oracle VirtualBox, Git, GitHub, Markdown.
 
@@ -121,18 +125,18 @@ The internal network uses `172.16.0.0/24`. DC1's internal interface is staticall
 - The [PowerShell directory](PowerShell/README.md) contains an AI-assisted, read-only health report adapted from documented checks. Standalone execution is pending; advanced scripting is deferred while the lab focuses on administration and support.
 - The separate Windows Server Core learning track is maintained outside this portfolio snapshot.
 
-## 🧭 Future extensions
+## 🧭 Current learning and planned extensions
 
-The next phase focuses on practical Windows administration and help desk workflows, building on the deployed domain and its existing users and client.
+I am currently developing practical Tier 1 support and Windows administration skills, building on the deployed domain and the completed account administration and delegation exercises.
 
-**Currently testing:**
+**Currently learning / in progress:**
 
-- **ADUC and identity administration:** build on completed account management exercises with account expiration testing, delegated permissions, and computer account management.
+- **ADUC and identity administration:** build on completed account management and delegated administration exercises with account expiration testing, computer account management, and additional delegated permission validation (user creation and group membership restrictions, forced password changes, and end-user sign-in verification).
 - **Authentication diagnostics:** investigate account lockouts and password resets using Security events, practice native AD PowerShell diagnostics, and verify resultant fine-grained password policies. Explore Microsoft Account Lockout and Management Tools after native diagnostics (optional).
 - **Group Policy:** create and link GPOs, validate policy application, and troubleshoot inheritance and scope.
 - **File services and permissions:** complete the intended AGDLP resource permission assignment, configure shared folders, and verify effective access with authorized and unauthorized accounts.
-- **Ticketing and endpoint support:** practice ticket intake, prioritization, troubleshooting, escalation, resolution, and verification using simulated incidents involving CLIENT1 and the existing domain.
+- **Ticketing systems and Tier 1 troubleshooting:** currently learning ticket intake, prioritization, endpoint troubleshooting, escalation, resolution documentation, and end-user verification using simulated support scenarios involving CLIENT1 and the existing domain.
 
-**Later extensions:** more advanced [PowerShell automation](PowerShell/README.md#deferred-automation-plans), a separate Server Core AD DS deployment, additional domain controllers, and hybrid identity exploration with Microsoft Entra ID.
+**Planned — advanced projects:** more advanced [PowerShell automation](PowerShell/README.md#deferred-automation-plans), a separate Server Core AD DS deployment, additional domain controllers, and hybrid identity exploration with Microsoft Entra ID.
 
-These extensions are planned exercises, not completed implementations. PowerShell will continue to be used for routine administration, troubleshooting, and verification during the current phase.
+The current learning topics describe active study and practice; individual exercises are not verified implementations unless documented with supporting evidence. Advanced projects remain planned. PowerShell continues to support routine administration, troubleshooting, and verification during the current phase.

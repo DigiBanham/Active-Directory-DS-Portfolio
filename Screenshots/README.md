@@ -1,6 +1,6 @@
 # Screenshot index
 
-All **129 source screenshots** in the supplied repository are indexed below. Image files are retained without modification. The implementation and troubleshooting documents embed selected items; this index provides access to every original image.
+All **143 source screenshots** in the supplied repository are indexed below. Image files are retained without modification. The implementation and troubleshooting documents embed selected items; this index provides access to every original image.
 
 ## Environment setup
 
@@ -114,6 +114,23 @@ All **129 source screenshots** in the supplied repository are indexed below. Ima
 - [23b Password Reset Confirmation](Desktop-Experience/User-and-Group-Management/23b-Password-Reset-Confirmation.png)
 - [23c Password Reset Confirmation](Desktop-Experience/User-and-Group-Management/23c-Password-Reset-Confirmation.png)
 - [24 Powershell User Account Information](Desktop-Experience/User-and-Group-Management/24-Powershell-User-Account-Information.png)
+
+## Delegated administration and RSAT
+
+- [25 Creating Help Desk User Account](Desktop-Experience/User-and-Group-Management/25-Creating-HelpDesk-User-Account.png)
+- [26 Creating ITS-Helpdesk Global Security Group](Desktop-Experience/User-and-Group-Management/26-Creating-ITS-HelpDesk-Security-Group.png)
+- [27a Delegating HR OU Control](Desktop-Experience/User-and-Group-Management/27a-Delegating-HR-OU-Control.png)
+- [27b Selecting Delegated Security Group](Desktop-Experience/User-and-Group-Management/27b-Delegating-HR-OU-Control.png)
+- [27c Selecting Password Reset Delegation Task](Desktop-Experience/User-and-Group-Management/27c-Delegating-HR-OU-Control.png)
+- [28a Help Desk Account Group Membership](Desktop-Experience/User-and-Group-Management/28a-Adding-Helpdesk-to-Privileged-Security-Group.png)
+- [28b Verifying HR OU Delegated Permissions](Desktop-Experience/User-and-Group-Management/28b-Confirming-Control-Delegation.png)
+- [29 Selecting AD DS RSAT Feature on CLIENT1](Desktop-Experience/User-and-Group-Management/29-Installing-RSAT(ADDS)-Into-CLIENT1.png)
+- [30b Help Desk Account Accessing RSAT](Desktop-Experience/User-and-Group-Management/30b-Helpdesk-Account-RSAT.png)
+- [31a Initiating HR User Password Reset](Desktop-Experience/User-and-Group-Management/31a-Helpdesk-Account-Can-Reset-HR-Pwds.png)
+- [31b Successful HR User Password Reset](Desktop-Experience/User-and-Group-Management/31b-Helpdesk-Account-Can-Reset-HR-Pwds.png)
+- [31c IT User Password Reset Denied](Desktop-Experience/User-and-Group-Management/31c-Helpdesk-Account-Cannot-Reset-IT-Pwds.png)
+- [31d HR Account Disabling Denied](Desktop-Experience/User-and-Group-Management/31d-Helpdesk-Account-Cannot-Disable-Accounts.png)
+- [31e Interactive Sign-In to DC1 Denied](Desktop-Experience/User-and-Group-Management/31e-Helpdesk-Cannot-SignIn-to-DC1.png)
 
 ## DHCP server configuration
 
