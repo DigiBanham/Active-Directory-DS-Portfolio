@@ -1,8 +1,8 @@
-# ADUC Administration and Resource Permissions
+# ADUC and Security Group Administration
 
 ## Overview
 
-Building upon the existing Active Directory infrastructure, this lab focuses on departmental directory organization, user account administration, authentication restrictions, security group management, and group-based resource permissions.
+Building upon the existing Active Directory infrastructure, this lab focuses on departmental directory organization, user account administration, authentication restrictions, security group management, and group nesting for resource access.
 
 The exercise simulates common administrative responsibilities performed by IT support technicians and systems administrators in a Windows domain environment.
 
@@ -133,21 +133,13 @@ This design separates employee role management from resource permission manageme
 
 Additional Global security groups representing other departments could be nested within `Project 1 Staff` without assigning permissions to individual employees.
 
-### NTFS Permission Configuration
+### Resource permission assignment
 
-I created a folder named `Project 1` on DC1 and examined how Active Directory security groups can be assigned NTFS permissions through the folder's Security properties.
-
-The initial permission configuration demonstrates a direct assignment to the `Recruiters` security group, including Read & Execute, List Folder Contents, and Read permissions.
-
-![Configuring group-based NTFS permissions](../Screenshots/Desktop-Experience/User-and-Group-Management/14-Modifying-Group-File-Permissions.png)
-
-*Figure 7. Configuring read-related NTFS permissions for the Recruiters security group.*
-
-To complete the intended AGDLP implementation, the resource permissions should be assigned to `Project 1 Staff` rather than directly to `Recruiters`.
+I examined direct NTFS permission assignment on DC1. The resource-side configuration and evidence are documented in [File Resource Permissions — Initial NTFS Exercise](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/05-File-Resource-Permissions.md). The group nesting is complete; the intended Domain Local resource permission assignment and effective-access tests remain unverified.
 
 ## 6. Outcome
 
-This lab expanded the existing Active Directory environment to incorporate departmental organization, account restrictions, privileged group administration, security group nesting, and group-based NTFS permissions.
+This lab expanded the existing Active Directory environment to incorporate departmental organization, account restrictions, privileged group administration, security groups, and group nesting for resource access.
 
 | Administrative Task | Result |
 |---|---|
@@ -159,7 +151,7 @@ This lab expanded the existing Active Directory environment to incorporate depar
 | Departmental security group | Recruiters Global security group created |
 | Resource access group | Project 1 Staff Domain Local security group created |
 | Group nesting | AGDLP group structure configured |
-| NTFS permissions | Direct security group assignment demonstrated |
+| NTFS permissions | Initial direct assignment documented in the companion infrastructure repository |
 
 The next validation step is to complete the resource permission assignment through the Domain Local group and verify effective access using authorized and unauthorized test accounts.
 

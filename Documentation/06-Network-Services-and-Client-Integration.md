@@ -1,37 +1,14 @@
-# Network Services and Client Integration
+# Client Domain Integration
 
 ## Overview
 
-DC1 provides network services to the isolated VirtualBox internal network. DHCP supplies client IPv4 configuration, while Routing and Remote Access (RRAS) with Network Address Translation (NAT) allows the internal client to use DC1's external VirtualBox NAT connection.
-
-## DHCP configuration
-
-The Windows DHCP Server role was deployed and authorized in Active Directory. An IPv4 scope was configured for the internal `172.16.0.0/24` network.
-
-| Scope setting | Configuration |
-|---|---|
-| Network | `172.16.0.0/24` |
-| Subnet mask | `255.255.255.0` |
-| Address pool | `172.16.0.100`–`172.16.0.200` |
-| Router / default gateway | `172.16.0.1` |
-| DNS server | `172.16.0.1` |
-
-The scope provides CLIENT1 with an address on the internal subnet and directs it to DC1 for DNS and gateway services.
-
-## Routing and NAT
-
-RRAS was configured on DC1 to route traffic from the internal virtual network through the External adapter. NAT allows CLIENT1 to use DC1's outbound connection without placing the client directly on the external network.
-
-The two interfaces have separate roles:
-
-- **External:** VirtualBox NAT connection used by DC1 for outbound connectivity.
-- **Internal:** Isolated network shared by DC1 and CLIENT1.
+This module focuses on joining CLIENT1 to the Active Directory domain and verifying domain-user authentication. The underlying DHCP, DNS, and routing configuration is documented in the companion [Windows Server Infrastructure Lab](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab).
 
 ## Client domain integration
 
 ### Network prerequisites
 
-CLIENT1 uses the VirtualBox Internal Network and receives its IPv4 configuration through DHCP. The client uses DC1 (`172.16.0.1`) for DNS and its default gateway. These settings allow CLIENT1 to locate the domain controller and access domain services. See [DHCP Server Configuration](04-DHCP-Server-Configuration.md) for the network configuration and connectivity validation.
+CLIENT1 uses the VirtualBox Internal Network and receives its IPv4 configuration through DHCP. The client uses DC1 (`172.16.0.1`) for DNS and its default gateway. These settings allow CLIENT1 to locate the domain controller and access domain services. See [DHCP Server Configuration](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/04-DHCP-Server-Configuration.md) for the network configuration and connectivity validation.
 
 ### Joining CLIENT1 to the domain
 
@@ -77,8 +54,8 @@ Resolve-DnsName "dc1.juancloudsolutions.com" -Server 172.16.0.1
 $env:LOGONSERVER
 ```
 
-These are additional diagnostic commands for inspecting the client. For DHCP lease and routing verification, see [DHCP Server Configuration](04-DHCP-Server-Configuration.md) and [Routing and Remote Access](03-Routing-and-Remote-Access.md).
+These are additional diagnostic commands for inspecting the client. For DHCP lease and routing verification, see [DHCP Server Configuration](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/04-DHCP-Server-Configuration.md) and [Routing and Remote Access](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/03-Routing-and-Remote-Access.md).
 
 ## Result
 
-CLIENT1 was joined to the Active Directory domain through the Windows GUI, and domain-user authentication was validated. DC1 supplies DHCP, DNS, and routed outbound access for the isolated internal network.
+CLIENT1 was joined to the Active Directory domain through the Windows GUI, and domain-user authentication was validated. DC1 supplies the supporting network services documented in the companion repository.
