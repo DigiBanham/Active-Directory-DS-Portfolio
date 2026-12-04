@@ -120,7 +120,7 @@ This workaround changes security-zone settings rather than Group Policy content.
 ## Related documentation
 
 - [Identity and Account Administration](05-Identity-and-Account-Administration.md#password-policy-administration) — fine-grained password policy exercises.
-- [ADUC Administration and Resource Permissions](07-ADUC-Administration-and-Resource-Permissions.md#2-user-account-management-and-restrictions) — earlier account restriction exercises.
+- [ADUC and Security Group Administration](07-ADUC-Administration-and-Resource-Permissions.md#2-user-account-management-and-restrictions) — earlier account restriction exercises.
 - [Authentication troubleshooting case summary](../Troubleshooting/04-Account-Security-and-Authentication.md) — simulated support incidents and the GPMC rendering issue.
 
 - [Delegated Administration and RSAT](09-Delegated-Administration-and-RSAT.md) — least-privilege password recovery and validation of administrative access restrictions.

@@ -99,7 +99,7 @@ Resolve-DnsName -Type SRV `
     -Server 172.16.0.1
 ```
 
-The LDAP SRV query returned `dc1.juancloudsolutions.com` as the domain controller target on TCP port 389. DNS configuration and the multihomed-server registration issue are covered in the [DNS troubleshooting case studies](../Troubleshooting/01-Multihomed-DNS-Registration.md) and [forwarder case study](../Troubleshooting/02-DNS-Forwarder-Reachability.md).
+The LDAP SRV query returned `dc1.juancloudsolutions.com` as the domain controller target on TCP port 389. The subsequent authoritative DC1 host record contained the intended internal IPv4 address (`172.16.0.1`); direct DNS tests returned that address, although an earlier standard-query discrepancy remained unexplained. General DNS configuration and the multihomed-server registration issue are covered in the [DNS troubleshooting case studies](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Troubleshooting/01-Multihomed-DNS-Registration.md) and [forwarder case study](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Troubleshooting/02-DNS-Forwarder-Reachability.md).
 
 ## 5. Domain controller health checks
 
@@ -130,4 +130,4 @@ A reusable [domain controller health report script](../PowerShell/Infrastructure
 
 ## Result
 
-I established the new forest and domain, successfully promoted DC1, installed DNS as part of the deployment, and verified the directory configuration and core domain controller services. This environment provides the identity foundation for the DHCP, client integration, and account-administration work documented elsewhere in the portfolio.
+I established the new forest and domain, successfully promoted DC1, installed DNS as part of the deployment, and verified the directory configuration and core domain controller services. This environment provides the identity foundation for client integration and account administration. The supporting DHCP, routing and DNS configuration is documented in the [Windows Server Infrastructure Lab](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab).

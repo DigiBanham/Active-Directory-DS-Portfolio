@@ -1,6 +1,6 @@
 # PowerShell Administration and Automation
 
-This directory contains PowerShell resources for the Active Directory and Windows infrastructure homelab. The current priority is hands-on ADUC administration, Group Policy, file permissions, endpoint troubleshooting, and ticketing practice. PowerShell remains a tool for routine administration and verification; advanced automation is deferred until there are practical administrative tasks to automate.
+This directory contains PowerShell resources for Active Directory administration in the shared Windows homelab. The current priority is hands-on ADUC administration, Group Policy, file permissions, endpoint troubleshooting, and ticketing practice. PowerShell remains a tool for routine administration and verification; advanced automation is deferred until there are practical administrative tasks to automate.
 
 ## Available scripts
 
@@ -23,9 +23,9 @@ The health report displays read-only diagnostic output for manual interpretation
 
 - [Bulk account provisioning and account verification](../Documentation/05-Identity-and-Account-Administration.md#bulk-account-provisioning-using-powershell): I used Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS/tree/master) script and verified 1,000 user objects. The original [1_CREATE_USERS.ps1](https://github.com/joshmadakor1/AD_PS/blob/master/1_CREATE_USERS.ps1) is linked rather than redistributed; it contains a shared lab password and the source repository has no explicit license.
 - [AD DS deployment and verification](../Documentation/02-Active-Directory-Deployment.md): forest, domain, DNS and domain controller checks. The wizard-generated deployment script was reviewed, not executed.
-- [DNS troubleshooting](../Troubleshooting/01-Multihomed-DNS-Registration.md) and [forwarder troubleshooting](../Troubleshooting/02-DNS-Forwarder-Reachability.md).
+- [DNS troubleshooting](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Troubleshooting/01-Multihomed-DNS-Registration.md) and [forwarder troubleshooting](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Troubleshooting/02-DNS-Forwarder-Reachability.md).
 - [Domain controller health and time synchronization](../Troubleshooting/03-Domain-Controller-Health-and-Time.md).
-- [RRAS configuration](../Documentation/03-Routing-and-Remote-Access.md) and [DHCP configuration](../Documentation/04-DHCP-Server-Configuration.md): service, network and scope verification commands.
+- [RRAS configuration](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/03-Routing-and-Remote-Access.md) and [DHCP configuration](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/04-DHCP-Server-Configuration.md): service, network and scope verification commands.
 - [Domain account diagnostics](../Documentation/08-Account-Security-and-Authentication-Troubleshooting.md#command-line-diagnostics): retrieved account and password information using `net user aburtt /domain` from PowerShell.
 
 ## Deferred automation plans
@@ -39,8 +39,6 @@ These exercises are reserved for a later phase, after further hands-on administr
 | `New-BulkADUsers.ps1` | Develop an original CSV-based onboarding workflow with secure password input, explicit account attributes, duplicate detection, and execution reporting. |
 | `Get-DomainControllerHealthReport.ps1` improvements | Validate the existing script and add structured or timestamped reporting and meaningful diagnostic warnings. |
 | `Get-InactiveADUsers.ps1` | Identify potentially inactive accounts for administrative review, not automatic disabling. |
-| `Test-DNSConfiguration.ps1` | Consolidate DNS registration, listening interface, forwarding, and resolution checks. |
-| `Test-DHCPConfiguration.ps1` | Inspect DHCP service status, scope options, interface bindings, and leases. |
 | `Join-Domain.ps1` | Develop a workstation provisioning workflow that includes prerequisites, OU placement, domain integration, and verification. |
 | Server Core deployment scripts | Automate server configuration and AD DS deployment in the separate Server Core learning track. |
 
@@ -53,4 +51,4 @@ No new scripts for these deferred exercises are included. The existing health re
 - Validate read-only scripts against the existing manual results before adding new automation.
 - Use a test account and preview changes when developing modifying scripts. Do not execute lab-specific automation in production without review.
 
-See the [main project README](../README.md) for architecture and the complete documentation index.
+Network service automation plans are maintained in the [infrastructure PowerShell index](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/PowerShell/README.md). See the [main project README](../README.md) for the directory documentation index.

@@ -32,7 +32,7 @@ The lab exercises included:
 For additional hands-on administration exercises covering
 departmental organization, account restrictions, security
 group nesting, and group-based NTFS permissions, see
-[ADUC Administration and Resource Permissions](07-ADUC-Administration-and-Resource-Permissions.md).
+[ADUC and Security Group Administration](07-ADUC-Administration-and-Resource-Permissions.md).
 
 ## Bulk account provisioning using PowerShell
 
@@ -162,7 +162,7 @@ The query returned a count of **1,000 user accounts** in `_USERS`. The displayed
 
 *Figure 3. PowerShell output confirming 1,000 user objects in the `_USERS` OU and displaying a sample of account attributes.*
 
-This confirms the current OU population, rather than the number of accounts added by a single execution. The populated directory supports subsequent account lifecycle, group membership, and password policy exercises. I also used a domain user account to validate authentication on CLIENT1, as documented in [Network Services and Client Integration](06-Network-Services-and-Client-Integration.md).
+This confirms the current OU population, rather than the number of accounts added by a single execution. The populated directory supports subsequent account lifecycle, group membership, and password policy exercises. I also used a domain user account to validate authentication on CLIENT1, as documented in [Client Domain Integration](06-Network-Services-and-Client-Integration.md).
 
 ## Password policy administration
 

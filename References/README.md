@@ -11,11 +11,8 @@ The following official Microsoft resources informed the configuration and troubl
 
 ## DNS and domain controller configuration
 
-- [Best practices for DNS client settings](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/best-practices-for-dns-client-settings)
-- [Avoid registering unwanted network adapters in DNS on multihomed domain controllers](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/unwanted-nic-registered-dns-mulithomed-dc)
 - [Verify DNS functionality to support directory replication](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/verify-dns-functionality-to-support-directory-replication)
-- [DNS troubleshooting guidance](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance)
-- [Troubleshooting DNS servers](https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-server)
+- [Windows infrastructure DNS references](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/References/README.md#dns-and-domain-controller-configuration)
 
 ## Account security and authentication
 
@@ -28,7 +25,5 @@ See the [delegated administration lab references](../Documentation/09-Delegated-
 ## PowerShell references
 
 - [Install-ADDSForest](https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsforest?view=windowsserver2025-ps)
-- [Set-DnsClient](https://learn.microsoft.com/en-us/powershell/module/dnsclient/set-dnsclient?view=windowsserver2025-ps)
-- [Remove-DnsServerResourceRecord](https://learn.microsoft.com/en-us/powershell/module/dnsserver/remove-dnsserverresourcerecord?view=windowsserver2025-ps)
 
 > References are provided for further study. Configuration values in the lab are specific to this virtual environment and should not be copied into a production network without design review.
