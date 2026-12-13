@@ -1,6 +1,6 @@
 # Screenshot index
 
-All **73 source screenshots** assigned to this repository are indexed below. Images retain their original filenames and bytes. The companion repository indexes the remaining evidence from the same shared homelab.
+This index lists the screenshots stored in this repository. Related screenshots from the same homelab are indexed in the [Windows Server Infrastructure Lab](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Screenshots/README.md).
 
 ## AD DS deployment and domain controller evidence
 
