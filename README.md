@@ -11,9 +11,6 @@ A hands-on Windows Server 2025 lab demonstrating directory deployment, identity 
 | Domain controller | 1 (`DC1`) |
 | Domain-joined Windows client | 1 (`CLIENT1`) |
 | User accounts verified in `_USERS` at provisioning validation | 1,000 |
-| Implementation modules | 6 |
-| Troubleshooting case study files | 2 |
-| Source screenshots indexed | 78 |
 
 ## Explore by technical competency
 
