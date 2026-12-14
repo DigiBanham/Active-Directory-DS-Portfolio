@@ -166,9 +166,52 @@ This confirms the current OU population, rather than the number of accounts adde
 
 ## Password policy administration
 
-Fine-Grained Password Policies were configured using Password Settings Objects (PSOs). The lab work included creating policy objects, configuring password and account lockout settings, assigning policies to appropriate users or security groups, and checking policy application.
+The Default Domain Policy sets one password and lockout policy for every account in the domain. Fine-grained password policies (FGPPs) allow different requirements for specific users or groups, such as stricter rules for administrative accounts, without changing the domain-wide baseline.
 
-The supplied screenshot set does not contain dedicated PSO configuration captures. The work is included as a completed lab exercise based on the project information provided, but policy-specific screenshots or sanitized PowerShell output should be added as supporting evidence in a later update.
+An FGPP is stored as a Password Settings Object (PSO) in the domain's Password Settings Container. A PSO is not delivered through Group Policy, so it cannot be linked to an OU; it applies directly to user objects or global security groups. Each PSO contains a complete set of password and lockout values, and the effective PSO replaces the domain policy for that user rather than merging with it. When more than one PSO applies:
+
+1. A PSO linked directly to the user takes priority over PSOs applied through group membership.
+2. Among the remaining candidates, the PSO with the lowest **Precedence** value wins. If two PSOs share the lowest value, the one with the lowest object GUID is used.
+3. If no PSO applies, the Default Domain Policy settings remain in effect.
+
+### PSO for IT administrators
+
+I created `PSO-IT-Admins` in Active Directory Administrative Center (ADAC) and applied it to the `JCS-IT-Admins` security group. I set the precedence to `10` rather than `1` to leave room for higher-priority policies later.
+
+| Setting | Value |
+|---|---|
+| Precedence | 10 |
+| Minimum password length | 12 characters |
+| Password history | 24 passwords remembered |
+| Complexity requirements | Enabled |
+| Reversible encryption | Disabled |
+| Minimum / maximum password age | 1 day / 42 days |
+| Lockout threshold | 6 failed attempts |
+| Reset failed attempts counter after | 30 minutes |
+| Lockout duration | 30 minutes |
+| Applies to | `JCS-IT-Admins` |
+| Protected from accidental deletion | Enabled |
+
+The main difference from the Windows Server default domain password settings is the 12-character minimum length, compared with the default of 7. The lockout values replace the domain lockout settings documented in [Account Security and Authentication Troubleshooting](08-Account-Security-and-Authentication-Troubleshooting.md) for members of this group.
+
+![ADAC Create Password Settings dialog for PSO-IT-Admins with precedence 10, 12-character minimum length, lockout settings and JCS-IT-Admins in Directly Applies To](../Screenshots/Desktop-Experience/User-and-Group-Management/32a-FGPP-Object-ITAdmins.png)
+
+*Figure 4. `PSO-IT-Admins` configuration in ADAC.*
+
+### Verification
+
+I confirmed the PSO's settings and then checked which policy actually applies to a member of `JCS-IT-Admins`:
+
+```powershell
+Get-ADFineGrainedPasswordPolicy -Filter *
+Get-ADUserResultantPasswordPolicy -Identity Zvarian
+```
+
+`Get-ADFineGrainedPasswordPolicy` returned `PSO-IT-Admins` with the configured values and `AppliesTo` set to `CN=JCS-IT-Admins,OU=IT`. `Get-ADUserResultantPasswordPolicy` returned the same PSO for the test user, confirming that the 12-character minimum and the PSO lockout settings are the effective policy for that account.
+
+![PowerShell output of Get-ADFineGrainedPasswordPolicy and Get-ADUserResultantPasswordPolicy showing PSO-IT-Admins as the resultant policy for a JCS-IT-Admins member](../Screenshots/Desktop-Experience/User-and-Group-Management/32b-Confirming-FGPP.png)
+
+*Figure 5. PSO details and the resultant password policy for a group member.*
 
 For domain account lockout configuration, client-side validation, and account recovery, see [Account Security and Authentication Troubleshooting](08-Account-Security-and-Authentication-Troubleshooting.md).
 

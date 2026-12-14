@@ -6,8 +6,8 @@ This directory contains PowerShell resources for Active Directory administration
 
 | Script | Purpose | Status |
 |---|---|---|
-| [Get-DomainControllerHealthReport.ps1](Infrastructure-Validation/Get-DomainControllerHealthReport.ps1) | Consolidate core AD DS service, share, domain controller diagnostic, and Windows Time checks for troubleshooting. | AI-assisted adaptation of documented checks; standalone lab validation pending |
-| [Get-ADUserInventory.ps1](Identity-and-Account-Management/Get-ADUserInventory.ps1) | Count users in a named OU and display a sample of account attributes. | Read-only adaptation of documented commands; standalone lab validation pending |
+| [Get-DomainControllerHealthReport.ps1](Infrastructure-Validation/Get-DomainControllerHealthReport.ps1) | Consolidate core AD DS service, share, domain controller diagnostic, and Windows Time checks for troubleshooting. | Drafted with AI assistance; reviewed and validated in lab (Dec 2026) |
+| [Get-ADUserInventory.ps1](Identity-and-Account-Management/Get-ADUserInventory.ps1) | Count users in a named OU and display a sample of account attributes. | Drafted with AI assistance; reviewed and validated in lab (Dec 2026) |
 
 ## Usage
 
@@ -17,7 +17,22 @@ Run from the repository root in an elevated Windows PowerShell session on DC1. C
 .\PowerShell\Infrastructure-Validation\Get-DomainControllerHealthReport.ps1
 ```
 
-The health report displays read-only diagnostic output for manual interpretation; it does not automatically certify that the domain controller is healthy. The manual user inventory and verification commands remain in the [identity administration documentation](../Documentation/05-Identity-and-Account-Administration.md#outcome-and-account-verification); the existing inventory script is a read-only adaptation awaiting standalone validation.
+The health report displays read-only diagnostic output for manual interpretation; it does not automatically certify that the domain controller is healthy. The manual user inventory and verification commands remain in the [identity administration documentation](../Documentation/05-Identity-and-Account-Administration.md#outcome-and-account-verification).
+
+## Validation
+
+I ran both scripts on DC1 from an elevated Windows PowerShell ISE 5.1 session.
+
+**Get-DomainControllerHealthReport.ps1** detected DC1 as a domain controller and reported the DFSR, DNS, Netlogon, NTDS and W32Time services as running, with the `SYSVOL` and `NETLOGON` shares present. The Windows Time section showed `time-a-g.nist.gov` as the source at Stratum 2 with a recent successful sync. The full `dcdiag /v` output is long and is not captured here.
+
+![Health report output showing core AD DS services running and the SYSVOL and NETLOGON shares](../Screenshots/Desktop-Experience/Active-Directory/Bulk-User-Provisioning/03a-DCHealthReport-Script-Output.png)
+
+*Figure 1. Health report: core services and shared resources.*
+
+![Health report output showing the NIST time source, Stratum 2 and the last successful sync time](../Screenshots/Desktop-Experience/Active-Directory/Bulk-User-Provisioning/03b-DCHealthReport-Script-Output.png)
+
+*Figure 2. Health report: Windows Time source and status.*
+
 
 ## Completed PowerShell lab exercises
 
@@ -37,12 +52,12 @@ These exercises are reserved for a later phase, after further hands-on administr
 | `Set-BulkUserUPN.ps1` | Remediate missing UPNs in a scoped OU, preview changes with `-WhatIf`, test one account, and verify bulk results. |
 | `Get-ADUserInventoryReport.ps1` | Build an actionable identity audit with account status, missing attributes, potential inactivity, password-expiration settings, and CSV reporting. |
 | `New-BulkADUsers.ps1` | Develop an original CSV-based onboarding workflow with secure password input, explicit account attributes, duplicate detection, and execution reporting. |
-| `Get-DomainControllerHealthReport.ps1` improvements | Validate the existing script and add structured or timestamped reporting and meaningful diagnostic warnings. |
+| `Get-DomainControllerHealthReport.ps1` improvements | Add structured or timestamped reporting and meaningful diagnostic warnings. |
 | `Get-InactiveADUsers.ps1` | Identify potentially inactive accounts for administrative review, not automatic disabling. |
 | `Join-Domain.ps1` | Develop a workstation provisioning workflow that includes prerequisites, OU placement, domain integration, and verification. |
 | Server Core deployment scripts | Automate server configuration and AD DS deployment in the separate Server Core learning track. |
 
-No new scripts for these deferred exercises are included. The existing health report and user inventory script are available for later validation and refinement.
+No new scripts for these deferred exercises are included. The existing health report and user inventory script are available for later refinement.
 
 ## Design considerations
 

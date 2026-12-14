@@ -5,8 +5,8 @@
     Counts Active Directory users in a named OU and displays a sample.
 .DESCRIPTION
     Read-only adaptation of the manual inventory commands documented in the lab.
-    Standalone execution is pending lab validation. Run in Windows PowerShell
-    with the Active Directory module and directory read permissions.
+    Validated in the lab (Dec 2026). Run in Windows PowerShell with the
+    Active Directory module and directory read permissions.
 .EXAMPLE
     .\Get-ADUserInventory.ps1 -OUName '_USERS' -SampleSize 10
 #>

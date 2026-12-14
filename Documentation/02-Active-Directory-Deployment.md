@@ -126,7 +126,7 @@ The verification showed the NTDS, DNS, Netlogon, and DFS Replication services ru
 
 *Figure 9. SYSVOL and NETLOGON shares on DC1.*
 
-A reusable [domain controller health report script](../PowerShell/Infrastructure-Validation/Get-DomainControllerHealthReport.ps1) combines the documented service, share, diagnostic, and Windows Time checks. Standalone execution is pending lab validation.
+A reusable [domain controller health report script](../PowerShell/Infrastructure-Validation/Get-DomainControllerHealthReport.ps1) combines the documented service, share, diagnostic, and Windows Time checks. Its validation run on DC1 is shown in the [PowerShell index](../PowerShell/README.md#validation).
 
 ## Result
 
