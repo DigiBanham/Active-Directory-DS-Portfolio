@@ -13,7 +13,7 @@ A hands-on Windows Server 2025 lab demonstrating directory deployment, identity 
 | User accounts verified in `_USERS` at provisioning validation | 1,000 |
 | Implementation modules | 6 |
 | Troubleshooting case study files | 2 |
-| Source screenshots indexed | 73 |
+| Source screenshots indexed | 78 |
 
 ## Explore by technical competency
 
@@ -34,7 +34,8 @@ A hands-on Windows Server 2025 lab demonstrating directory deployment, identity 
 - Deployed AD DS and an AD-integrated DNS zone, created the forest and domain, and promoted DC1 to a domain controller and Global Catalog.
 - Verified directory configuration, LDAP service discovery, core services, SYSVOL/NETLOGON shares, and domain-user sign-in from CLIENT1.
 - Used an attributed third-party PowerShell script for bulk account provisioning and verified 1,000 user objects in the `_USERS` OU at the time of provisioning.
-- Administered OUs, users, security groups, fine-grained password policies, account lockout settings, and authentication restrictions.
+- Administered OUs, users, security groups, account lockout settings, and authentication restrictions.
+- Created a fine-grained password policy (PSO) for the IT administrators group and verified the resultant policy for a group member with PowerShell.
 - Configured AGDLP group nesting; resource assignment through the Domain Local group and effective-access verification remain current learning objectives.
 - Simulated account recovery and password resets, including verification of the forced password-change prompt.
 - Delegated HR password resets through a dedicated Help Desk group and used RSAT to verify allowed resets, denied IT resets and HR account disabling, and denied interactive sign-in to DC1.
@@ -56,12 +57,12 @@ See the companion [environment and network topology](https://github.com/DigiBanh
 
 - Self-directed virtual lab, not a production deployment; one domain controller, with multi-DC replication outside current scope.
 - Forest deployment used the graphical wizard; its generated PowerShell script was reviewed, not executed.
-- Bulk provisioning uses an attributed third-party script. Both available read-only PowerShell scripts await standalone validation.
+- Bulk provisioning uses an attributed third-party script. The two read-only PowerShell scripts in this repository were drafted with AI assistance, then reviewed and validated in the lab.
 - The GPMC Trusted Sites workaround is lab-specific and changes security-zone trust; review is required before production use.
 - Original evidence is retained across the two repositories. Original module numbers are retained to avoid unnecessary path changes; gaps indicate extracted material.
 
 ## 🧭 Current learning and planned extensions
 
-**Currently learning / in progress:** ADUC account expiration and computer account management; additional delegated permission tests and end-user verification; Security event investigation, native AD PowerShell diagnostics and resultant fine-grained policies (optional LockoutStatus tool); GPO creation, application, inheritance, scope and troubleshooting; ITSM ticketing and Tier 1 authentication/endpoint troubleshooting. File permissions and effective access are covered in the companion infrastructure learning track.
+**Currently learning / in progress:** ADUC account expiration and computer account management; additional delegated permission tests and end-user verification; Security event investigation and native AD PowerShell diagnostics (optional LockoutStatus tool); GPO creation, application, inheritance, scope and troubleshooting; ITSM ticketing and Tier 1 authentication/endpoint troubleshooting. File permissions and effective access are covered in the companion infrastructure learning track.
 
 **Planned — advanced projects:** [advanced PowerShell automation](PowerShell/README.md#deferred-automation-plans), a separate Server Core AD DS deployment, additional domain controllers, and hybrid identity with Microsoft Entra ID. Individual exercises are only complete when supported by documented evidence.

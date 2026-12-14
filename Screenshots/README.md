@@ -1,6 +1,6 @@
 # Screenshot index
 
-All **73 source screenshots** assigned to this repository are indexed below. Images retain their original filenames and bytes. The companion repository indexes the remaining evidence from the same shared homelab.
+This index lists the screenshots stored in this repository. Related screenshots from the same homelab are indexed in the [Windows Server Infrastructure Lab](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Screenshots/README.md).
 
 ## AD DS deployment and domain controller evidence
 
@@ -28,6 +28,9 @@ All **73 source screenshots** assigned to this repository are indexed below. Ima
 - [01 Opening ADDSCreateUsers PS1 Script](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/01-Opening-ADDSCreateUsers-PS1-Script.png)
 - [02 Executing CreateUsers Script](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/02-Executing-CreateUsers-Script.png)
 - [02a Confirming User Creation](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/02a-Confirming-User-Creation.png)
+- [03a DC Health Report Script Output: Services and Shares](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/03a-DCHealthReport-Script-Output.png)
+- [03b DC Health Report Script Output: Windows Time](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/03b-DCHealthReport-Script-Output.png)
+- [04a AD User Inventory Script Output](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/04a-ADUserInventory-Script-Output.png)
 
 ## Client domain integration
 
@@ -89,3 +92,5 @@ All **73 source screenshots** assigned to this repository are indexed below. Ima
 - [31c IT User Password Reset Denied](Desktop-Experience/User-and-Group-Management/31c-Helpdesk-Account-Cannot-Reset-IT-Pwds.png)
 - [31d HR Account Disabling Denied](Desktop-Experience/User-and-Group-Management/31d-Helpdesk-Account-Cannot-Disable-Accounts.png)
 - [31e Interactive Sign-In to DC1 Denied](Desktop-Experience/User-and-Group-Management/31e-Helpdesk-Cannot-SignIn-to-DC1.png)
+- [32a PSO-IT-Admins Fine-Grained Password Policy](Desktop-Experience/User-and-Group-Management/32a-FGPP-Object-ITAdmins.png)
+- [32b Confirming Resultant Password Policy](Desktop-Experience/User-and-Group-Management/32b-Confirming-FGPP.png)

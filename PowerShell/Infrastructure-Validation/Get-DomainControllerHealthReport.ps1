@@ -5,8 +5,8 @@
     Displays core domain controller health and Windows Time information.
 .DESCRIPTION
     Read-only adaptation of the checks documented in the lab. Run locally on
-    DC1 in elevated Windows PowerShell. Standalone execution is pending lab
-    validation. Review all output manually; this is not a pass/fail test.
+    DC1 in elevated Windows PowerShell. Validated in the lab (Dec 2026).
+    Review all output manually; this is not a pass/fail test.
 .EXAMPLE
     .\Get-DomainControllerHealthReport.ps1
 #>
