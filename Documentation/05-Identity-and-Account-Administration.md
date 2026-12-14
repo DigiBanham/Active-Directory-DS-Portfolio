@@ -168,10 +168,10 @@ This confirms the current OU population, rather than the number of accounts adde
 
 The Default Domain Policy sets one password and lockout policy for every account in the domain. Fine-grained password policies (FGPPs) allow different requirements for specific users or groups, such as stricter rules for administrative accounts, without changing the domain-wide baseline.
 
-An FGPP is stored as a Password Settings Object (PSO) in the domain's Password Settings Container. A PSO is not delivered through Group Policy, so it cannot be linked to an OU; it applies directly to user objects or global security groups. Each PSO contains a complete set of password and lockout values, and the effective PSO replaces the domain policy for that user rather than merging with it. When more than one PSO applies:
+An FGPP is stored as a Password Settings Object (PSO) in the domain's Password Settings Container. A PSO is not delivered through Group Policy, so it cannot be linked to an OU; it [applies to user objects and global security groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies). Each PSO contains a complete set of password and lockout values, and only one PSO is effective for a user; settings from multiple PSOs are never merged. Microsoft documents how the [resultant PSO](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754544(v=ws.10)) is selected:
 
-1. A PSO linked directly to the user takes priority over PSOs applied through group membership.
-2. Among the remaining candidates, the PSO with the lowest **Precedence** value wins. If two PSOs share the lowest value, the one with the lowest object GUID is used.
+1. PSOs linked directly to the user take priority over PSOs that apply through the user's global security groups.
+2. Among the PSOs being compared, the lowest **Precedence** value wins. If two share the lowest value, the PSO with the smallest GUID is used, so distinct precedence values are recommended.
 3. If no PSO applies, the Default Domain Policy settings remain in effect.
 
 ### PSO for IT administrators

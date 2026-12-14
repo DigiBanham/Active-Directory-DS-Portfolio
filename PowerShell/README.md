@@ -39,7 +39,6 @@ I ran both scripts on DC1 from an elevated Windows PowerShell ISE 5.1 session.
 
 *Figure 3. User inventory output for the `_USERS` OU. The administrative account name is redacted.*
 
-
 ## Completed PowerShell lab exercises
 
 - [Bulk account provisioning and account verification](../Documentation/05-Identity-and-Account-Administration.md#bulk-account-provisioning-using-powershell): I used Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS/tree/master) script and verified 1,000 user objects. The original [1_CREATE_USERS.ps1](https://github.com/joshmadakor1/AD_PS/blob/master/1_CREATE_USERS.ps1) is linked rather than redistributed; it contains a shared lab password and the source repository has no explicit license.
@@ -48,6 +47,7 @@ I ran both scripts on DC1 from an elevated Windows PowerShell ISE 5.1 session.
 - [Domain controller health and time synchronization](../Troubleshooting/03-Domain-Controller-Health-and-Time.md).
 - [RRAS configuration](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/03-Routing-and-Remote-Access.md) and [DHCP configuration](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/04-DHCP-Server-Configuration.md): service, network and scope verification commands.
 - [Domain account diagnostics](../Documentation/08-Account-Security-and-Authentication-Troubleshooting.md#command-line-diagnostics): retrieved account and password information using `net user aburtt /domain` from PowerShell.
+- [Fine-grained password policy verification](../Documentation/05-Identity-and-Account-Administration.md#verification): confirmed the `PSO-IT-Admins` settings and the resultant policy for a group member with `Get-ADFineGrainedPasswordPolicy` and `Get-ADUserResultantPasswordPolicy`.
 
 ## Deferred automation plans
 
