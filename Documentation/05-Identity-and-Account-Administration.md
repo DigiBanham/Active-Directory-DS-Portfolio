@@ -192,7 +192,7 @@ I created `PSO-IT-Admins` in Active Directory Administrative Center (ADAC) and a
 | Applies to | `JCS-IT-Admins` |
 | Protected from accidental deletion | Enabled |
 
-The main difference from the Windows Server default domain password settings is the 12-character minimum length, compared with the default of 7. The lockout values replace the domain lockout settings documented in [Account Security and Authentication Troubleshooting](08-Account-Security-and-Authentication-Troubleshooting.md) for members of this group.
+The main difference from the Windows Server default domain password settings is the 12-character minimum length, compared with the default of 7. For members of this group, the PSO's lockout values also replace the domain lockout policy. The domain threshold, originally 5 attempts in [Account Security and Authentication Troubleshooting](08-Account-Security-and-Authentication-Troubleshooting.md), was later raised to 10, so the PSO's 6-attempt threshold is stricter for IT administrators.
 
 ![ADAC Create Password Settings dialog for PSO-IT-Admins with precedence 10, 12-character minimum length, lockout settings and JCS-IT-Admins in Directly Applies To](../Screenshots/Desktop-Experience/User-and-Group-Management/32a-FGPP-Object-ITAdmins.png)
 

@@ -33,6 +33,12 @@ I ran both scripts on DC1 from an elevated Windows PowerShell ISE 5.1 session.
 
 *Figure 2. Health report: Windows Time source and status.*
 
+**Get-ADUserInventory.ps1** resolved the `_USERS` OU, counted 941 user objects and listed a sample of 10 enabled accounts. The count is lower than the original 1,000 because I later moved some accounts into other OUs. The empty `UserPrincipalName` column reflects the bulk provisioning script, which does not set UPNs.
+
+![User inventory output showing 941 user objects in the _USERS OU and a sample of 10 enabled accounts](../Screenshots/Desktop-Experience/Active-Directory/Bulk-User-Provisioning/04a-ADUserInventory-Script-Output.png)
+
+*Figure 3. User inventory output for the `_USERS` OU. The administrative account name is redacted.*
+
 
 ## Completed PowerShell lab exercises
 

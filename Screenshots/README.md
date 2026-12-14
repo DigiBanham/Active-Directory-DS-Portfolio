@@ -30,6 +30,7 @@ This index lists the screenshots stored in this repository. Related screenshots 
 - [02a Confirming User Creation](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/02a-Confirming-User-Creation.png)
 - [03a DC Health Report Script Output: Services and Shares](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/03a-DCHealthReport-Script-Output.png)
 - [03b DC Health Report Script Output: Windows Time](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/03b-DCHealthReport-Script-Output.png)
+- [04a AD User Inventory Script Output](Desktop-Experience/Active-Directory/Bulk-User-Provisioning/04a-ADUserInventory-Script-Output.png)
 
 ## Client domain integration
 
