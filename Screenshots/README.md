@@ -57,6 +57,8 @@ This index lists the screenshots stored in this repository. Related screenshots 
 - [11a Adding Users to New Group](Desktop-Experience/User-and-Group-Management/11a-Adding-Users-to-New-Group.png)
 - [11b Adding Users to New Group](Desktop-Experience/User-and-Group-Management/11b-Adding-Users-to-New-Group.png)
 - [12 Adding Global Group to Local Group](Desktop-Experience/User-and-Group-Management/12-Adding-Global-Group-to-Local-Group.png)
+- [13 Adding Group to File Permissions](Desktop-Experience/User-and-Group-Management/13-Adding-Group-to-File-Permissions.png)
+- [14 Modifying Group File Permissions](Desktop-Experience/User-and-Group-Management/14-Modifying-Group-File-Permissions.png)
 - [15 Attribute Editor](Desktop-Experience/User-and-Group-Management/15-Attribute-Editor.png)
 - [16a Configuring Lockout Policy](Desktop-Experience/User-and-Group-Management/16a-Configuring-Lockout-Policy.png)
 - [16b Configuring Lockout Policy](Desktop-Experience/User-and-Group-Management/16b-Configuring-Lockout-Policy.png)
