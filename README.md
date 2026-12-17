@@ -19,7 +19,7 @@ A hands-on Windows Server 2025 lab demonstrating directory deployment, identity 
 | AD DS deployment and directory health | [Active Directory deployment](Documentation/02-Active-Directory-Deployment.md) |
 | Identity, bulk provisioning, password policies | [Identity and account administration](Documentation/05-Identity-and-Account-Administration.md) |
 | Domain integration and authentication | [Client domain integration](Documentation/06-Network-Services-and-Client-Integration.md) |
-| OUs, security groups, AGDLP group nesting | [ADUC and security group administration](Documentation/07-ADUC-Administration-and-Resource-Permissions.md) |
+| OUs, security groups, AGDLP and NTFS permissions | [ADUC and security group administration](Documentation/07-ADUC-Administration-and-Resource-Permissions.md) |
 | Account recovery and policy enforcement | [Account security and authentication troubleshooting](Documentation/08-Account-Security-and-Authentication-Troubleshooting.md) |
 | Least-privilege remote administration | [Delegated administration and RSAT](Documentation/09-Delegated-Administration-and-RSAT.md) |
 | Diagnostics and case studies | [Domain controller health and time](Troubleshooting/03-Domain-Controller-Health-and-Time.md) · [Authentication support cases](Troubleshooting/04-Account-Security-and-Authentication.md) |
@@ -33,7 +33,7 @@ A hands-on Windows Server 2025 lab demonstrating directory deployment, identity 
 - Used an attributed third-party PowerShell script for bulk account provisioning and verified 1,000 user objects in the `_USERS` OU at the time of provisioning.
 - Administered OUs, users, security groups, account lockout settings, and authentication restrictions.
 - Created a fine-grained password policy (PSO) for the IT administrators group and verified the resultant policy for a group member with PowerShell.
-- Configured AGDLP group nesting; resource assignment through the Domain Local group and effective-access verification remain current learning objectives.
+- Implemented AGDLP: nested the Recruiters Global group in the Project 1 Staff Domain Local group and assigned NTFS permissions on a local folder to the Domain Local group. Effective-access testing is in progress.
 - Simulated account recovery and password resets, including verification of the forced password-change prompt.
 - Delegated HR password resets through a dedicated Help Desk group and used RSAT to verify allowed resets, denied IT resets and HR account disabling, and denied interactive sign-in to DC1.
 - Investigated domain controller health and time synchronization findings; restored GPMC report visibility through a lab-specific workaround.
@@ -60,6 +60,6 @@ See the companion [environment and network topology](https://github.com/DigiBanh
 
 ## 🧭 Current learning and planned extensions
 
-**Currently learning / in progress:** ADUC account expiration and computer account management; additional delegated permission tests and end-user verification; Security event investigation and native AD PowerShell diagnostics (optional LockoutStatus tool); GPO creation, application, inheritance, scope and troubleshooting; ITSM ticketing and Tier 1 authentication/endpoint troubleshooting. File permissions and effective access are covered in the companion infrastructure learning track.
+**Currently learning / in progress:** ADUC account expiration and computer account management; additional delegated permission tests and end-user verification; Security event investigation and native AD PowerShell diagnostics (optional LockoutStatus tool); GPO creation, application, inheritance, scope and troubleshooting; ITSM ticketing and Tier 1 authentication/endpoint troubleshooting; NTFS effective-access validation.
 
 **Planned — advanced projects:** [advanced PowerShell automation](PowerShell/README.md#deferred-automation-plans), a separate Server Core AD DS deployment, additional domain controllers, and hybrid identity with Microsoft Entra ID. Individual exercises are only complete when supported by documented evidence.

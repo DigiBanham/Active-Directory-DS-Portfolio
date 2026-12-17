@@ -94,7 +94,7 @@ The `Recruiters` group represents a departmental role rather than a specific res
 
 ## 5. Group-Based Access Control Using AGDLP
 
-To explore scalable resource access management, I implemented the group-nesting portion of the AGDLP model:
+To explore scalable resource access management, I implemented the AGDLP model:
 
 **Accounts → Global Groups → Domain Local Groups → Permissions**
 
@@ -104,7 +104,7 @@ I created a Domain Local security group named `Project 1 Staff` and nested the `
 
 *Figure 6. Adding the Recruiters Global security group to the Project 1 Staff Domain Local security group.*
 
-### Intended Permission Architecture
+### Permission Architecture
 
 ```text
 HR User Accounts
@@ -135,11 +135,19 @@ Additional Global security groups representing other departments could be nested
 
 ### Resource permission assignment
 
-I examined direct NTFS permission assignment on DC1. The resource-side configuration and evidence are documented in [File Resource Permissions — Initial NTFS Exercise](https://github.com/DigiBanham/Windows-Server-Infrastructure-Lab/blob/main/Documentation/05-File-Resource-Permissions.md). The group nesting is complete; the intended Domain Local resource permission assignment and effective-access tests remain unverified.
+I created a local folder, `C:\Project 1`, on DC1. I first assigned NTFS permissions directly to the [`Recruiters`](#4-departmental-security-group-administration) Global group, then replaced that entry with the `Project 1 Staff` Domain Local group to complete the AGDLP chain. Members of `Recruiters` now receive access through their nested membership in `Project 1 Staff` rather than through a direct permission entry.
+
+The final access control list grants `Project 1 Staff` Full control on the folder.
+
+![Project 1 folder permissions showing Project 1 Staff with Full control allowed and no direct Recruiters entry](../Screenshots/Desktop-Experience/User-and-Group-Management/14-Modifying-Group-File-Permissions.png)
+
+*Figure 7. NTFS permissions on `C:\Project 1` assigned to the `Project 1 Staff` Domain Local group. The administrative account entry is redacted.*
+
+The permission assignment is complete. Effective access has not yet been tested with an authorized and an unauthorized account. This was an NTFS exercise on a local folder; no SMB share or member file server was deployed.
 
 ## 6. Outcome
 
-This lab expanded the existing Active Directory environment to incorporate departmental organization, account restrictions, privileged group administration, security groups, and group nesting for resource access.
+This lab expanded the existing Active Directory environment to incorporate departmental organization, account restrictions, privileged group administration, security groups, and AGDLP-based NTFS permissions.
 
 | Administrative Task | Result |
 |---|---|
@@ -150,10 +158,10 @@ This lab expanded the existing Active Directory environment to incorporate depar
 | Built-in group administration | Backup Operators membership exercised |
 | Departmental security group | Recruiters Global security group created |
 | Resource access group | Project 1 Staff Domain Local security group created |
-| Group nesting | AGDLP group structure configured |
-| NTFS permissions | Initial direct assignment documented in the companion infrastructure repository |
+| Group nesting | Recruiters nested in Project 1 Staff |
+| NTFS permissions | `C:\Project 1` permissions assigned to the Project 1 Staff Domain Local group |
 
-The next validation step is to complete the resource permission assignment through the Domain Local group and verify effective access using authorized and unauthorized test accounts.
+The next validation step is to verify effective access on `C:\Project 1` with a member of `Recruiters` and with a user outside the group.
 
 ## References
 
