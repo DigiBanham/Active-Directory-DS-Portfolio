@@ -135,15 +135,59 @@ Additional Global security groups representing other departments could be nested
 
 ### Resource permission assignment
 
-I created a local folder, `C:\Project 1`, on DC1. I first assigned NTFS permissions directly to the [`Recruiters`](#4-departmental-security-group-administration) Global group, then replaced that entry with the `Project 1 Staff` Domain Local group to complete the AGDLP chain. Members of `Recruiters` now receive access through their nested membership in `Project 1 Staff` rather than through a direct permission entry.
+I created a local folder, `C:\Project 1`, on DC1. I first assigned NTFS permissions directly to the [`Recruiters`](#4-departmental-security-group-administration) Global group, then replaced that entry with the `Project 1 Staff` Domain Local group to complete the AGDLP chain. Members of `Recruiters` receive access through their nested membership in `Project 1 Staff` rather than through a direct permission entry.
 
-The final access control list grants `Project 1 Staff` Full control on the folder.
+### Least-privilege hardening
 
-![Project 1 folder permissions showing Project 1 Staff with Full control allowed and no direct Recruiters entry](../Screenshots/Desktop-Experience/User-and-Group-Management/14-Modifying-Group-File-Permissions.png)
+The folder initially inherited permissions from `C:\`, including an entry that grants the domain `Users` group Read & execute and the ability to create files and folders. Because every domain user belongs to `Users`, a user outside `Recruiters` could still list, read and add content in the folder. The Effective Access tab confirmed this for `jbullins`, a domain user who is not a member of `Recruiters`.
 
-*Figure 7. NTFS permissions on `C:\Project 1` assigned to the `Project 1 Staff` Domain Local group. The administrative account entry is redacted.*
+![Effective Access for jbullins before hardening, showing read, list and create rights through the inherited Users entry](../Screenshots/Desktop-Experience/User-and-Group-Management/14f-NonRecruiter-LimitedAccess.png)
 
-The permission assignment is complete. Effective access has not yet been tested with an authorized and an unauthorized account. This was an NTFS exercise on a local folder; no SMB share or member file server was deployed.
+*Figure 7. Effective access for a non-member before the inherited `Users` entry was removed. The owner account is redacted.*
+
+To restrict the folder to its intended group, I:
+
+1. Disabled inheritance on `C:\Project 1` and converted the inherited entries into explicit permissions, so the existing SYSTEM and Administrators access was kept.
+2. Removed the `Users` and `CREATOR OWNER` entries.
+3. Reduced `Project 1 Staff` from Full control to **Modify**. Modify lets project staff read, create, change and delete content, but not change permissions or take ownership, which Full control would allow.
+
+| Principal | Access |
+|---|---|
+| `Project 1 Staff` | Modify |
+| SYSTEM | Full control |
+| Administrators | Full control |
+| Folder owner (administrative account) | Full control, this folder only |
+
+![Advanced Security Settings for C:\Project 1 showing Project 1 Staff with Modify and no inherited entries](../Screenshots/Desktop-Experience/User-and-Group-Management/14c-Least-Privilege.png)
+
+*Figure 8. Final NTFS permissions with inheritance disabled and `Project 1 Staff` set to Modify. The administrative account is redacted.*
+
+### Effective access verification
+
+I used the Effective Access tab in Advanced Security Settings to evaluate the applied permissions for two accounts. `Recruiters` contains `jdemuth`, `jdonati` and `jdurgin`; `jbullins` is not a member.
+
+| Account | Group membership | Effective access |
+|---|---|---|
+| `jdemuth` | `Recruiters`, nested in `Project 1 Staff` | Modify-level rights; Full control, Change permissions and Take ownership denied |
+| `jbullins` | Not in `Recruiters` | No access |
+
+![Effective Access for jdemuth showing read, write and delete rights, with Full control, Change permissions and Take ownership denied](../Screenshots/Desktop-Experience/User-and-Group-Management/14e-Approved-EffectiveAcess.png)
+
+*Figure 9. Effective access for a `Recruiters` member after hardening.*
+
+![Effective Access for jbullins showing every permission denied](../Screenshots/Desktop-Experience/User-and-Group-Management/14f-NonRecruiter-AccessDenied.png)
+
+*Figure 10. Effective access for a non-member after hardening.*
+
+### Network access test from CLIENT1
+
+Standard domain users cannot sign in interactively to DC1, which is the expected domain controller restriction documented in [Delegated Administration and RSAT](09-Delegated-Administration-and-RSAT.md). To test access as an end user would experience it, I shared the folder from DC1 as `\\DC1\Project 1`, signed in to CLIENT1 as `jbullins` and mapped the share as a network drive. Opening it returned "You do not have permission to access \\DC1\Project 1\", confirming that the NTFS permissions block the non-member over the network.
+
+![CLIENT1 signed in as jbullins with a Windows cannot access \\DC1\Project 1 permission error](../Screenshots/Desktop-Experience/User-and-Group-Management/14h-NTFS-AccessDenied.png)
+
+*Figure 11. Access to the mapped share denied for a non-member on CLIENT1.*
+
+Over the network, Windows applies both share and NTFS permissions, and the more restrictive of the two determines access. The share is hosted on DC1 for this lab; in production, file shares would normally be placed on a member file server rather than a domain controller.
 
 ## 6. Outcome
 
@@ -159,9 +203,10 @@ This lab expanded the existing Active Directory environment to incorporate depar
 | Departmental security group | Recruiters Global security group created |
 | Resource access group | Project 1 Staff Domain Local security group created |
 | Group nesting | Recruiters nested in Project 1 Staff |
-| NTFS permissions | `C:\Project 1` permissions assigned to the Project 1 Staff Domain Local group |
+| NTFS permissions | `C:\Project 1` restricted to the Project 1 Staff Domain Local group with Modify |
+| Effective access | Member granted Modify-level access; non-member denied locally and over the network |
 
-The next validation step is to verify effective access on `C:\Project 1` with a member of `Recruiters` and with a user outside the group.
+A further validation step is to open the share from CLIENT1 as a `Recruiters` member and confirm that the share permissions allow Modify-level access over the network.
 
 ## References
 
