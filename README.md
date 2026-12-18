@@ -33,7 +33,7 @@ A hands-on Windows Server 2025 lab demonstrating directory deployment, identity 
 - Used an attributed third-party PowerShell script for bulk account provisioning and verified 1,000 user objects in the `_USERS` OU at the time of provisioning.
 - Administered OUs, users, security groups, account lockout settings, and authentication restrictions.
 - Created a fine-grained password policy (PSO) for the IT administrators group and verified the resultant policy for a group member with PowerShell.
-- Implemented AGDLP: nested the Recruiters Global group in the Project 1 Staff Domain Local group and assigned NTFS permissions on a local folder to the Domain Local group. Effective-access testing is in progress.
+- Implemented AGDLP: nested the Recruiters Global group in the Project 1 Staff Domain Local group, assigned Modify on a folder to the Domain Local group after removing inherited access, and verified effective access for a member and a non-member, including a denied share connection from CLIENT1.
 - Simulated account recovery and password resets, including verification of the forced password-change prompt.
 - Delegated HR password resets through a dedicated Help Desk group and used RSAT to verify allowed resets, denied IT resets and HR account disabling, and denied interactive sign-in to DC1.
 - Investigated domain controller health and time synchronization findings; restored GPMC report visibility through a lab-specific workaround.
@@ -60,6 +60,6 @@ See the companion [environment and network topology](https://github.com/DigiBanh
 
 ## 🧭 Current learning and planned extensions
 
-**Currently learning / in progress:** ADUC account expiration and computer account management; additional delegated permission tests and end-user verification; Security event investigation and native AD PowerShell diagnostics (optional LockoutStatus tool); GPO creation, application, inheritance, scope and troubleshooting; ITSM ticketing and Tier 1 authentication/endpoint troubleshooting; NTFS effective-access validation.
+**Currently learning / in progress:** ADUC account expiration and computer account management; additional delegated permission tests and end-user verification; Security event investigation and native AD PowerShell diagnostics (optional LockoutStatus tool); GPO creation, application, inheritance, scope and troubleshooting; ITSM ticketing and Tier 1 authentication/endpoint troubleshooting
 
 **Planned — advanced projects:** [advanced PowerShell automation](PowerShell/README.md#deferred-automation-plans), a separate Server Core AD DS deployment, additional domain controllers, and hybrid identity with Microsoft Entra ID. Individual exercises are only complete when supported by documented evidence.
